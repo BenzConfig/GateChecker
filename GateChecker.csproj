@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Images\Banners\about.png" />
     <None Remove="Assets\Images\Buttons\Burger\burger_1.png" />
     <None Remove="Assets\Images\Buttons\Burger\burger_2.png" />
     <None Remove="Assets\Images\Buttons\Burger\burger_3.png" />
@@ -20,6 +21,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\Images\Banners\about.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Assets\Images\Buttons\Burger\burger_1.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
