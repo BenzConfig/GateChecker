@@ -3,27 +3,23 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Background="#0A0A0A">
 
-
-    <Grid Margin="48,37,48,0">
-
+    <Grid Margin="15">
 
         <Grid.ColumnDefinitions>
-
             <ColumnDefinition Width="1*"/>
             <ColumnDefinition Width="1*"/>
-
         </Grid.ColumnDefinitions>
-
 
         <Button Grid.Column="0"
                 Style="{StaticResource LargeButtonStyle}"
                 Margin="0,0,15,0"
+                FontSize="16"
                 Content="ГОСТ 31371.7-2008"/>
-
 
         <Button Grid.Column="1"
                 Style="{StaticResource LargeButtonStyle}"
                 Margin="15,0,0,0"
+                FontSize="16"
                 BorderBrush="{StaticResource GreenBrush}"
                 BorderThickness="0,0,2,0"
                 Content="ГОСТ 31371.7-2020"/>

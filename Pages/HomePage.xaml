@@ -3,69 +3,50 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Background="#0A0A0A">
 
-
-    <Grid Margin="48,28,48,30">
-
+    <Grid Margin="50">
 
         <Grid.RowDefinitions>
-
             <RowDefinition Height="28"/>
-
-            <RowDefinition Height="*"/>
-
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="55"/>
-
         </Grid.RowDefinitions>
 
-
-
-        <!-- ============================================================
-             TABLE
-             ============================================================ -->
-
+        <!-- LABLE -->
         <Grid Grid.Row="0">
 
             <Grid.ColumnDefinitions>
-
                 <ColumnDefinition Width="1.05*"/>
                 <ColumnDefinition Width="1.05*"/>
                 <ColumnDefinition Width="1.05*"/>
                 <ColumnDefinition Width="1.05*"/>
                 <ColumnDefinition Width="1.05*"/>
                 <ColumnDefinition Width="1.05*"/>
-
             </Grid.ColumnDefinitions>
-
 
             <TextBlock Grid.Column="0"
                        Text="Компонент"
                        FontSize="14"
                        Foreground="#888888"/>
 
-
             <TextBlock Grid.Column="1"
                        Text="Паспорт анализа Мол%"
                        FontSize="14"
                        Foreground="#888888"/>
-
 
             <TextBlock Grid.Column="2"
                        Text="Минимум"
                        FontSize="14"
                        Foreground="#888888"/>
 
-
             <TextBlock Grid.Column="3"
                        Text="Максимум"
                        FontSize="14"
                        Foreground="#888888"/>
 
-
             <TextBlock Grid.Column="4"
                        Text="Паспорт образца Мол%"
                        FontSize="14"
                        Foreground="#888888"/>
-
 
             <TextBlock Grid.Column="5"
                        Text="Валидность"
@@ -74,354 +55,396 @@
 
         </Grid>
 
-
-
+        <!-- CELLS  -->
         <Border Grid.Row="1"
                 BorderBrush="#353535"
-                BorderThickness="1">
+                BorderThickness="1"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top">
 
+            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Disabled">
 
-            <Grid>
+                <Grid Height="420"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Top">
 
-                <Grid.RowDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="35"/>
+                    </Grid.RowDefinitions>
 
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="270"/>
+                        <ColumnDefinition Width="270"/>
+                        <ColumnDefinition Width="270"/>
+                        <ColumnDefinition Width="270"/>
+                        <ColumnDefinition Width="270"/>
+                        <ColumnDefinition Width="270"/>
+                    </Grid.ColumnDefinitions>
 
-                </Grid.RowDefinitions>
+                    <!-- COMPONENT NAMES -->
+                    <Border Grid.Row="0" Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
 
+                            <Grid>
+                                <TextBlock 
+                                    Text="Этан"
+                                    Style="{StaticResource PrimaryTable}"
+                                    Margin="8,0"
+                                    VerticalAlignment="Center"/>
 
-                <Grid.ColumnDefinitions>
+                                <TextBlock 
+                                    Text="C2H6"
+                                    Style="{StaticResource SecondaryTable}"
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"/>
+                            </Grid>
+                    </Border>
 
-                    <ColumnDefinition Width="1.05*"/>
-                    <ColumnDefinition Width="1.05*"/>
-                    <ColumnDefinition Width="1.05*"/>
-                    <ColumnDefinition Width="1.05*"/>
-                    <ColumnDefinition Width="1.05*"/>
-                    <ColumnDefinition Width="1.05*"/>
+                    <Border Grid.Row="1" Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
 
-                </Grid.ColumnDefinitions>
+                            <Grid>
+                                <TextBlock
+                                    Text="Пропан"
+                                    Style="{StaticResource PrimaryTable}"
+                                    Margin="8,0"
+                                    VerticalAlignment="Center"/>
 
+                                <TextBlock
+                                    Text="C3H8"
+                                    Style="{StaticResource SecondaryTable}"
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"/>
+                            </Grid>
+                    </Border>
 
+                    <Border Grid.Row="2" Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+					
+                        <Grid>
+                            <TextBlock
+                                Text="н-Бутан"
+                                Style="{StaticResource PrimaryTable}"
+                                Margin="8,0"
+                                VerticalAlignment="Center"/>
+                            
+                            <TextBlock
+                                Text="C4H10"
+                                Style="{StaticResource SecondaryTable}"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"/>
+                        </Grid>
+					
+                    </Border>
 
-                <!-- ====================================================
-                     COMPONENT NAMES
-                     ==================================================== -->
+                    <Border Grid.Row="3" Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
 
-                <Border Grid.Row="0"
-                        Grid.Column="0"
-                        Style="{StaticResource TableCellStyle}">
-                    <Grid>
-                        <TextBlock Text="Этан"
-                                   Margin="8,0"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="C2H6"
-                                   Margin="0,0,10,0"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Foreground="#777777"/>
-                    </Grid>
-                </Border>
+                        <Grid>
+                            <TextBlock
+                                Text="изо-Бутан"
+                                Style="{StaticResource PrimaryTable}"
+                                Margin="8,0"
+                                VerticalAlignment="Center"/>
 
+                            <TextBlock
+                                Text="C4H10"
+                                Style="{StaticResource SecondaryTable}"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"/>
+                        </Grid>
+                        
+                    </Border>
 
-                <Border Grid.Row="1"
-                        Grid.Column="0"
-                        Style="{StaticResource TableCellStyle}">
-                    <Grid>
-                        <TextBlock Text="Пропан"
-                                   Margin="8,0"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="C3H8"
-                                   Margin="0,0,10,0"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Foreground="#777777"/>
-                    </Grid>
-                </Border>
+                    <Border Grid.Row="4" Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
 
+                        <Grid>
+                            
+                            <TextBlock
+                                Text="н-Пентан"
+                                Style="{StaticResource PrimaryTable}"
+                                Margin="8,0"
+                                VerticalAlignment="Center"/>
+                            
+                            <TextBlock
+                                Text="C5H12"
+                                Style="{StaticResource SecondaryTable}"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"/>
+                        </Grid>
+					
+                    </Border>
 
-                <Border Grid.Row="2"
-                        Grid.Column="0"
-                        Style="{StaticResource TableCellStyle}">
-                    <Grid>
-                        <TextBlock Text="н-Бутан"
-                                   Margin="8,0"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="C4H10"
-                                   Margin="0,0,10,0"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Foreground="#777777"/>
-                    </Grid>
-                </Border>
+                    <Border Grid.Row="5" Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+					
+                        <Grid>
+                            
+                            <TextBlock
+                                Text="изо-Пентан"
+                                Style="{StaticResource PrimaryTable}"
+                                Margin="8,0"
+                                VerticalAlignment="Center"/>
+                            
+                            <TextBlock
+                                Text="C5H12"
+                                Style="{StaticResource SecondaryTable}"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"/>
+                        </Grid>
+					
+                    </Border>
 
+                    <Border Grid.Row="6" Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+					
+                        <Grid>
+                            <TextBlock
+                                Text="нео-Пентан"
+                                Style="{StaticResource PrimaryTable}"
+                                Margin="8,0"
+                                VerticalAlignment="Center"/>
+                            
+                            <TextBlock
+                                Text="C5H12"
+                                Style="{StaticResource SecondaryTable}"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Foreground="#777777"/>
+                        </Grid>
+					
+                    </Border>
 
-                <Border Grid.Row="3"
-                        Grid.Column="0"
-                        Style="{StaticResource TableCellStyle}">
-                    <Grid>
-                        <TextBlock Text="изо-Бутан"
-                                   Margin="8,0"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="C4H10"
-                                   Margin="0,0,10,0"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Foreground="#777777"/>
-                    </Grid>
-                </Border>
+                    <Border Grid.Row="7" Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                        
+                        <Grid>
+                            <TextBlock
+                                Text="Гексан"
+                                Style="{StaticResource PrimaryTable}"
+                                Margin="8,0"
+                                VerticalAlignment="Center"/>
+                            
+                            <TextBlock
+                                Text="C6+"
+                                Style="{StaticResource SecondaryTable}"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"/>
+                        </Grid>
+					
+                    </Border>
 
+                    <Border Grid.Row="8" Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                        
+                        <Grid>
+                            <TextBlock
+                                Text="Азот"
+                                Style="{StaticResource PrimaryTable}"
+                                Margin="8,0"
+                                VerticalAlignment="Center"/>
+                            
+                            <TextBlock
+                                Text="N2"
+                                Style="{StaticResource SecondaryTable}"
+                                Margin="0,0,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"/>
+                        </Grid>
 
-                <Border Grid.Row="4"
-                        Grid.Column="0"
-                        Style="{StaticResource TableCellStyle}">
-                    <Grid>
-                        <TextBlock Text="н-Пентан"
-                                   Margin="8,0"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="C5H12"
-                                   Margin="0,0,10,0"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Foreground="#777777"/>
-                    </Grid>
-                </Border>
+                    </Border>
 
+                    <Border Grid.Row="9" Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                        
+                        <Grid>
+                            
+                            <TextBlock Text="Диоксид углерода"
+                                       Style="{StaticResource PrimaryTable}"
+                                       Margin="8,0"
+                                       VerticalAlignment="Center"/>
+                            
+                            <TextBlock Text="CO2"
+                                       Style="{StaticResource SecondaryTable}"
+                                       Margin="0,0,10,0"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+					
+                    </Border>
 
-                <Border Grid.Row="5"
-                        Grid.Column="0"
-                        Style="{StaticResource TableCellStyle}">
-                    <Grid>
-                        <TextBlock Text="изо-Пентан"
-                                   Margin="8,0"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="C5H12"
-                                   Margin="0,0,10,0"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Foreground="#777777"/>
-                    </Grid>
-                </Border>
+                    <Border Grid.Row="10" Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                        
+                        <Grid>
+                            
+                            <TextBlock Text="Метан"
+                                       Style="{StaticResource PrimaryTable}"
+                                       Margin="8,0"
+                                       VerticalAlignment="Center"/>
+                            
+                            <TextBlock Text="CH4"
+                                       Style="{StaticResource SecondaryTable}"
+                                       Margin="0,0,10,0"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
 
+                    </Border>
 
-                <Border Grid.Row="6"
-                        Grid.Column="0"
-                        Style="{StaticResource TableCellStyle}">
-                    <Grid>
-                        <TextBlock Text="нео-Пентан"
-                                   Margin="8,0"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="C5H12"
-                                   Margin="0,0,10,0"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Foreground="#777777"/>
-                    </Grid>
-                </Border>
+                    <Border Grid.Row="11" Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                        
+                        <Grid>
+                            
+                            <TextBlock Text="Кислород*"
+                                       Style="{StaticResource PrimaryTable}"
+                                       Margin="8,0"
+                                       VerticalAlignment="Center"/>
+                            
+                            <TextBlock Text="O2"
+                                       Style="{StaticResource SecondaryTable}"
+                                       Margin="0,0,10,0"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
 
+                    </Border>
 
-                <Border Grid.Row="7"
-                        Grid.Column="0"
-                        Style="{StaticResource TableCellStyle}">
-                    <Grid>
-                        <TextBlock Text="Гексан"
-                                   Margin="8,0"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="C6+"
-                                   Margin="0,0,10,0"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Foreground="#777777"/>
-                    </Grid>
-                </Border>
+                    <!-- EMPTY DATA CELLS -->
+                    <TextBox Grid.Row="0" Grid.Column="1" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
+                    <Border Grid.Row="0" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
+                    <TextBox Grid.Row="0" Grid.Column="4" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="0" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
 
+                    <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
+                    <Border Grid.Row="1" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
+                    <TextBox Grid.Row="1"  Grid.Column="4" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="1" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
 
-                <Border Grid.Row="8"
-                        Grid.Column="0"
-                        Style="{StaticResource TableCellStyle}">
-                    <Grid>
-                        <TextBlock Text="Азот"
-                                   Margin="8,0"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="N2"
-                                   Margin="0,0,10,0"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Foreground="#777777"/>
-                    </Grid>
-                </Border>
+                    <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
+                    <Border Grid.Row="2" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
+                    <TextBox Grid.Row="2" Grid.Column="4" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="2" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
 
+                    <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="3" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
+                    <Border Grid.Row="3" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
+                    <TextBox Grid.Row="3" Grid.Column="4" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="3" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
 
-                <Border Grid.Row="9"
-                        Grid.Column="0"
-                        Style="{StaticResource TableCellStyle}">
-                    <Grid>
-                        <TextBlock Text="Диоксид углерода"
-                                   Margin="8,0"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="CO2"
-                                   Margin="0,0,10,0"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Foreground="#777777"/>
-                    </Grid>
-                </Border>
+                    <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="4" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
+                    <Border Grid.Row="4" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
+                    <TextBox Grid.Row="4"  Grid.Column="4" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="4" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
 
+                    <TextBox Grid.Row="5" Grid.Column="1" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="5" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
+                    <Border Grid.Row="5" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
+                    <TextBox Grid.Row="5" Grid.Column="4" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="5" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
 
-                <Border Grid.Row="10"
-                        Grid.Column="0"
-                        Style="{StaticResource TableCellStyle}">
-                    <Grid>
-                        <TextBlock Text="Метан"
-                                   Margin="8,0"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="CH4"
-                                   Margin="0,0,10,0"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Foreground="#777777"/>
-                    </Grid>
-                </Border>
+                    <TextBox Grid.Row="6" Grid.Column="1" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="6" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
+                    <Border Grid.Row="6" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
+                    <TextBox Grid.Row="6" Grid.Column="4" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="6" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
 
+                    <TextBox Grid.Row="7" Grid.Column="1" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="7" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
+                    <Border Grid.Row="7" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
+                    <TextBox Grid.Row="7"  Grid.Column="4" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="7" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
 
-                <Border Grid.Row="11"
-                        Grid.Column="0"
-                        Style="{StaticResource TableCellStyle}">
-                    <Grid>
-                        <TextBlock Text="Кислород*"
-                                   Margin="8,0"
-                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="O2"
-                                   Margin="0,0,10,0"
-                                   HorizontalAlignment="Right"
-                                   VerticalAlignment="Center"
-                                   Foreground="#777777"/>
-                    </Grid>
-                </Border>
+                    <TextBox Grid.Row="8" Grid.Column="1" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="8" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
+                    <Border Grid.Row="8" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
+                    <TextBox Grid.Row="8"  Grid.Column="4" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="8" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
 
+                    <TextBox Grid.Row="9" Grid.Column="1" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="9" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
+                    <Border Grid.Row="9" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
+                    <TextBox Grid.Row="9" Grid.Column="4" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="9" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
 
+                    <TextBox Grid.Row="10" Grid.Column="1" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="10" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
+                    <Border Grid.Row="10" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
+                    <TextBox Grid.Row="10" Grid.Column="4" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="10" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
 
-                <!-- ====================================================
-                     EMPTY DATA CELLS
-                     ==================================================== -->
+                    <TextBox Grid.Row="11" Grid.Column="1" Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="11" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
+                    <Border Grid.Row="11" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
+                    <TextBox Grid.Row="11" Grid.Column="4"  Style="{StaticResource TableInputStyle}"/>
+                    <Border Grid.Row="11" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
 
-                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="0" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="0" Grid.Column="4" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="0" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
+                </Grid>
 
-                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="1" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="1" Grid.Column="4" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="1" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
-
-                <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="2" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="2" Grid.Column="4" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="2" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
-
-                <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="3" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="3" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="3" Grid.Column="4" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="3" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
-
-                <Border Grid.Row="4" Grid.Column="1" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="4" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="4" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="4" Grid.Column="4" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="4" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
-
-                <Border Grid.Row="5" Grid.Column="1" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="5" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="5" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="5" Grid.Column="4" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="5" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
-
-                <Border Grid.Row="6" Grid.Column="1" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="6" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="6" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="6" Grid.Column="4" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="6" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
-
-                <Border Grid.Row="7" Grid.Column="1" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="7" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="7" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="7" Grid.Column="4" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="7" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
-
-                <Border Grid.Row="8" Grid.Column="1" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="8" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="8" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="8" Grid.Column="4" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="8" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
-
-                <Border Grid.Row="9" Grid.Column="1" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="9" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="9" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="9" Grid.Column="4" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="9" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
-
-                <Border Grid.Row="10" Grid.Column="1" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="10" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="10" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="10" Grid.Column="4" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="10" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
-
-                <Border Grid.Row="11" Grid.Column="1" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="11" Grid.Column="2" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="11" Grid.Column="3" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="11" Grid.Column="4" Style="{StaticResource TableCellStyle}"/>
-                <Border Grid.Row="11" Grid.Column="5" Style="{StaticResource TableCellStyle}"/>
-
-            </Grid>
+            </ScrollViewer>
 
         </Border>
 
-
-
-        <!-- ============================================================
-             GOST
-             ============================================================ -->
-
+        <!-- GOST -->
         <StackPanel Grid.Row="2"
                     Orientation="Horizontal"
-                    VerticalAlignment="Bottom">
-
+                    VerticalAlignment="Top"
+                    Margin="0,15,0,0">
 
             <Button Width="110"
-                    Height="26"
+                    Height="30"
+                    Style="{StaticResource LargeButtonStyle}"
                     Background="#202020"
                     Foreground="#EEEEEE"
-                    BorderThickness="0"
-                    Content="✓"
-                    FontSize="16"/>
+                    BorderThickness="0">
 
+                <Image Source="/Assets/Images/General/aprove.png"
+                       Width="20"
+                       Height="20"
+                       Stretch="Uniform"/>
+
+            </Button>
 
             <TextBlock Text="ГОСТ 31371.7-"
+                       FontFamily="Manrope"
+                       FontWeight="SemiBold"
                        Margin="14,0,0,0"
                        VerticalAlignment="Center"
                        Foreground="#666666"
-                       FontSize="14"/>
-
+                       FontSize="18"/>
 
             <TextBlock Text="2020"
                        VerticalAlignment="Center"
                        Foreground="{StaticResource GreenBrush}"
-                       FontSize="14"/>
+                       FontSize="18"
+                       FontFamily="Manrope"
+                       FontWeight="SemiBold"/>
 
         </StackPanel>
 
