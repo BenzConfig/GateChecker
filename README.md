@@ -1,5 +1,3 @@
-# GateChecker
-
 ![GateChecker](README/GateChecker.png) 
 
 ### Getting Started
