@@ -1,0 +1,429 @@
+<Page
+    x:Class="GateChecker.Pages.GraphPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{DynamicResource Background}">
+
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition x:Name="RightSidebarColumn" Width="210" />
+        </Grid.ColumnDefinitions>
+
+        <!--  ИНДИКАТОР МАСШТАБА И УСИЛЕНИЯ ПИКОВ  -->
+        <Border
+            x:Name="ZoomBadge"
+            Margin="20,20,0,0"
+            Padding="12,6"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Panel.ZIndex="100"
+            Background="{DynamicResource OverlayBackgroundBrush}"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="6"
+            Cursor="Hand"
+            PreviewMouseLeftButtonDown="ZoomBadge_MouseLeftButtonDown"
+            Visibility="Collapsed">
+
+
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Opacity" Value="0.85" />
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Opacity" Value="1.0" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+
+            <StackPanel Orientation="Horizontal">
+
+                <TextBlock
+                    x:Name="ZoomBadgeText"
+                    VerticalAlignment="Center"
+                    FontFamily="{StaticResource ManropeFont}"
+                    FontSize="12"
+                    FontWeight="Medium"
+                    Foreground="{DynamicResource MutedTextBrush}"
+                    Text="" />
+
+                <TextBlock
+                    Margin="12,0,0,0"
+                    VerticalAlignment="Center"
+                    FontFamily="{StaticResource ManropeFont}"
+                    FontSize="11"
+                    Foreground="{DynamicResource SubtleTextBrush}"
+                    Text="{DynamicResource Graph_ResetHint}" />
+
+            </StackPanel>
+
+        </Border>
+
+        <!--  GRAPH  -->
+        <Border
+            x:Name="GraphViewport"
+            Grid.Column="0"
+            Background="Transparent"
+            ClipToBounds="True"
+            Focusable="True"
+            KeyDown="GraphViewport_KeyDown"
+            MouseLeftButtonDown="GraphViewport_MouseLeftButtonDown"
+            MouseLeftButtonUp="GraphViewport_MouseLeftButtonUp"
+            MouseMove="GraphViewport_MouseMove"
+            MouseWheel="GraphViewport_MouseWheel">
+
+            <Grid>
+
+                <Viewbox
+                    x:Name="GraphViewbox"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    RenderTransformOrigin="0,0"
+                    Stretch="Fill">
+                    <Viewbox.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="GraphScaleTransform" ScaleX="1" ScaleY="1" />
+                            <TranslateTransform x:Name="GraphTranslateTransform" X="0" Y="0" />
+                        </TransformGroup>
+                    </Viewbox.RenderTransform>
+
+                    <Canvas
+                        x:Name="GraphCanvas"
+                        Width="1000"
+                        Height="650" />
+                </Viewbox>
+
+                <TextBlock
+                    x:Name="EmptyStateText"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="20"
+                    Foreground="{DynamicResource MutedTextBrush}"
+                    IsHitTestVisible="False"
+                    Text="{DynamicResource Graph_PerformCalculation}"
+                    TextAlignment="Center"
+                    Visibility="Collapsed" />
+
+            </Grid>
+
+        </Border>
+
+        <!--  RIGHT SIDEBAR  -->
+        <Border
+            x:Name="RightSidebar"
+            Grid.Column="1"
+            Padding="0"
+            Background="{DynamicResource HeaderBrush}"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="1,0,0,0">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!--  MAIN BUTTONS  -->
+                <StackPanel
+                    x:Name="RightSidebarMenu"
+                    Grid.Row="0"
+                    Margin="15,15,15,0">
+
+                    <!--  ANALYSIS PASSPORT  -->
+                    <Button
+                        x:Name="AnalysisPassportButton"
+                        Height="35"
+                        Margin="0,0,0,2"
+                        BorderBrush="{DynamicResource YellowBrush}"
+                        BorderThickness="3,0,0,0"
+                        Click="AnalysisPassportButton_Click"
+                        Style="{StaticResource MenuButtonStyle}">
+
+                        <Grid HorizontalAlignment="Stretch">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                x:Name="AnalysisPassportIndicator"
+                                Grid.Column="0"
+                                Width="3"
+                                Height="18"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource YellowBrush}"
+                                CornerRadius="4" />
+
+                            <TextBlock
+                                x:Name="AnalysisPassportText"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource SidebarForegroundBrush}"
+                                Text="{DynamicResource Home_Analysis_Passport}" />
+
+                        </Grid>
+
+                    </Button>
+
+                    <!--  TOLERANCES  -->
+                    <Button
+                        x:Name="TolerancesButton"
+                        Height="35"
+                        Margin="0,10,0,2"
+                        BorderBrush="{DynamicResource MutedTextBrush}"
+                        BorderThickness="3,0,0,0"
+                        Click="TolerancesButton_Click"
+                        Style="{StaticResource MenuButtonStyle}">
+
+                        <Grid HorizontalAlignment="Stretch">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                x:Name="TolerancesIndicator"
+                                Grid.Column="0"
+                                Width="3"
+                                Height="18"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource MutedTextBrush}" />
+
+                            <TextBlock
+                                x:Name="TolerancesText"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource SidebarForegroundBrush}"
+                                Text="{DynamicResource Graph_Tolerances}" />
+
+                        </Grid>
+
+                    </Button>
+
+                    <!--  VALID  -->
+                    <Button
+                        x:Name="ValidButton"
+                        Height="35"
+                        Margin="0,10,0,2"
+                        BorderBrush="{DynamicResource GreenBrush}"
+                        BorderThickness="3,0,0,0"
+                        Click="ValidButton_Click"
+                        Style="{StaticResource MenuButtonStyle}">
+
+                        <Grid HorizontalAlignment="Stretch">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                x:Name="ValidIndicator"
+                                Grid.Column="0"
+                                Width="3"
+                                Height="18"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource GreenBrush}" />
+
+                            <TextBlock
+                                x:Name="ValidText"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource SidebarForegroundBrush}"
+                                Text="{DynamicResource Graph_Valid}" />
+
+                        </Grid>
+
+                    </Button>
+
+                    <!--  INVALID  -->
+                    <Button
+                        x:Name="InvalidButton"
+                        Height="35"
+                        Margin="0,10,0,2"
+                        BorderBrush="{DynamicResource RedBrush}"
+                        BorderThickness="3,0,0,0"
+                        Click="InvalidButton_Click"
+                        Style="{StaticResource MenuButtonStyle}">
+
+                        <Grid HorizontalAlignment="Stretch">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                x:Name="InvalidIndicator"
+                                Grid.Column="0"
+                                Width="3"
+                                Height="18"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource RedBrush}" />
+
+                            <TextBlock
+                                x:Name="InvalidText"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource SidebarForegroundBrush}"
+                                Text="{DynamicResource Graph_Invalid}" />
+
+                        </Grid>
+
+                    </Button>
+
+                </StackPanel>
+
+                <!--  BOTTOM BUTTONS  -->
+                <StackPanel Grid.Row="1" Margin="15,15,15,10">
+
+                    <!--  SELECTED METHOD  -->
+                    <Button
+                        x:Name="MethodButton"
+                        Height="35"
+                        Margin="0,0,0,10"
+                        BorderBrush="{DynamicResource MutedTextBrush}"
+                        BorderThickness="3,0,0,0"
+                        Cursor="Arrow"
+                        IsHitTestVisible="False"
+                        Style="{StaticResource MenuButtonStyle}">
+
+                        <Grid HorizontalAlignment="Stretch">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="0" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                x:Name="MethodIndicator"
+                                Grid.Column="0"
+                                Width="3"
+                                Height="18"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource MutedTextBrush}" />
+
+                            <TextBlock
+                                x:Name="MethodText"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource SidebarForegroundBrush}"
+                                Text="{DynamicResource Method_2020}" />
+
+                        </Grid>
+
+                    </Button>
+
+                    <!--  COLLAPSE  -->
+                    <Button
+                        x:Name="RightSidebarToggleButton"
+                        Height="35"
+                        Margin="0,0,0,0"
+                        Click="RightSidebarToggleButton_Click"
+                        Style="{StaticResource MenuButtonStyle}">
+
+                        <Grid HorizontalAlignment="Stretch">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="28" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Viewbox
+                                x:Name="CollapseIcon"
+                                Width="21"
+                                Height="21"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+
+                                <Canvas
+                                    Width="24"
+                                    Height="24"
+                                    Background="Transparent">
+
+                                    <Rectangle
+                                        Canvas.Left="2"
+                                        Canvas.Top="2"
+                                        Width="20"
+                                        Height="20"
+                                        Fill="Transparent"
+                                        RadiusX="5"
+                                        RadiusY="5"
+                                        Stroke="{DynamicResource SidebarForegroundBrush}"
+                                        StrokeThickness="1.5" />
+
+
+                                    <Ellipse
+                                        Canvas.Left="5.8"
+                                        Canvas.Top="10.8"
+                                        Width="2.5"
+                                        Height="2.5"
+                                        Fill="{DynamicResource SidebarForegroundBrush}" />
+
+                                    <Ellipse
+                                        Canvas.Left="10.8"
+                                        Canvas.Top="10.8"
+                                        Width="2.5"
+                                        Height="2.5"
+                                        Fill="{DynamicResource SidebarForegroundBrush}" />
+
+                                    <Ellipse
+                                        Canvas.Left="15.8"
+                                        Canvas.Top="10.8"
+                                        Width="2.5"
+                                        Height="2.5"
+                                        Fill="{DynamicResource SidebarForegroundBrush}" />
+                                </Canvas>
+                            </Viewbox>
+
+                            <TextBlock
+                                x:Name="RightSidebarToggleText"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource SidebarForegroundBrush}"
+                                Text="{DynamicResource Sidebar_Collapse}" />
+
+                        </Grid>
+
+                    </Button>
+
+                </StackPanel>
+
+
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</Page>

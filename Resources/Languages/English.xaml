@@ -1,0 +1,139 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!--  SIDEBAR  -->
+    <sys:String x:Key="Sidebar_Home">Home</sys:String>
+    <sys:String x:Key="Sidebar_Methodology">Method</sys:String>
+    <sys:String x:Key="Sidebar_Schedule">Diagram</sys:String>
+    <sys:String x:Key="Sidebar_Save">Save</sys:String>
+    <sys:String x:Key="Sidebar_View">View</sys:String>
+    <sys:String x:Key="Sidebar_Settings">Settings</sys:String>
+    <sys:String x:Key="Sidebar_About_the_program">About</sys:String>
+    <sys:String x:Key="Sidebar_Import">Import</sys:String>
+    <sys:String x:Key="Sidebar_Collapse">Collapse</sys:String>
+    <sys:String x:Key="Sidebar_Expand">Expand</sys:String>
+    <sys:String x:Key="Sidebar_Pin">Pin</sys:String>
+    <sys:String x:Key="Sidebar_Converter">Converter</sys:String>
+
+    <!--  HOME PAGE  -->
+    <sys:String x:Key="Home_Calculate">Calculate</sys:String>
+    <sys:String x:Key="Home_Components">Component</sys:String>
+    <sys:String x:Key="Home_Analysis_Passport">Analysis passport</sys:String>
+    <sys:String x:Key="Home_Mole_Fraction">Mol%</sys:String>
+    <sys:String x:Key="Home_Minimum">Minimum</sys:String>
+    <sys:String x:Key="Home_Maximum">Maximum</sys:String>
+    <sys:String x:Key="Home_Sample_Passport">Sample passport</sys:String>
+    <sys:String x:Key="Home_Validity">Validity</sys:String>
+    <sys:String x:Key="Home_Ethane">Ethane</sys:String>
+    <sys:String x:Key="Home_Propane">Propane</sys:String>
+    <sys:String x:Key="Home_N-butane">N-butane</sys:String>
+    <sys:String x:Key="Home_Isobutane">Isobutane</sys:String>
+    <sys:String x:Key="Home_N-pentane">N-pentane</sys:String>
+    <sys:String x:Key="Home_Isopentane">Isopentane</sys:String>
+    <sys:String x:Key="Home_Neopentane">Neopentane</sys:String>
+    <sys:String x:Key="Home_Hexane">Hexane</sys:String>
+    <sys:String x:Key="Home_Nitrogen">Nitrogen</sys:String>
+    <sys:String x:Key="Home_Carbon_dioxide">Carbon dioxide</sys:String>
+    <sys:String x:Key="Home_Methane">Methane</sys:String>
+    <sys:String x:Key="Home_Oxygen">Oxygen</sys:String>
+    <sys:String x:Key="Home_Hydrogen">Hydrogen</sys:String>
+    <sys:String x:Key="Home_Helium">Helium</sys:String>
+    <sys:String x:Key="Home_TooltipO2">Optional, use as needed</sys:String>
+    <sys:String x:Key="Home_Tooltip_Converter">Concentration conversions are performed under standard conditions (temperature 20 °C, pressure 1.013 bar) in accordance with GOST 34723–2021</sys:String>
+    <sys:String x:Key="Home_GOST31371">GOST 31371.7-</sys:String>
+    <sys:String x:Key="Home_GOST">GOST</sys:String>
+    <sys:String x:Key="Home_Valid">Valid</sys:String>
+    <sys:String x:Key="Home_Invalid">Invalid</sys:String>
+    <sys:String x:Key="Home_Breadcrumbs">Home /</sys:String>
+
+    <!--  METHOD PAGE  -->
+    <sys:String x:Key="Method_Standards">Standards</sys:String>
+    <sys:String x:Key="Method_Methods">Methods</sys:String>
+    <sys:String x:Key="Method_2020">GOST 31371.7-2020</sys:String>
+    <sys:String x:Key="Method_2008">GOST 31371.7-2008</sys:String>
+    <sys:String x:Key="Method_GeneralPage">Home page</sys:String>
+    <sys:String x:Key="Method_ComponentComposition">Component composition</sys:String>
+    <sys:String x:Key="Method_SulfurCompound">Sulfur-based compound</sys:String>
+    <sys:String x:Key="Method_53367">GOST 53367-2009</sys:String>
+    <sys:String x:Key="Method_34723">GOST 34723-2021</sys:String>
+    <sys:String x:Key="Method_Subtitle">Select active section and calculation standards</sys:String>
+    <sys:String x:Key="Method_SelectedSuccess">{0} has been successfully selected</sys:String>
+    <sys:String x:Key="Method_SaveError">Failed to save settings</sys:String>
+
+
+    <!--  GRAPH PAGE  -->
+    <sys:String x:Key="Graph_Tolerances">Tolerances</sys:String>
+    <sys:String x:Key="Graph_Valid">Valid</sys:String>
+    <sys:String x:Key="Graph_Invalid">Invalid</sys:String>
+    <sys:String x:Key="Graph_PerformCalculation" xml:space="preserve">Perform the calculation&#10;on the main page</sys:String>
+    <sys:String x:Key="Graph_Unit_Mol">Mol%</sys:String>
+    <sys:String x:Key="Graph_Unit_Sulfur">mg/m³</sys:String>
+    <sys:String x:Key="Graph_ResetHint">Esc — reset</sys:String>
+
+
+    <!--  SAVE PAGE  -->
+    <sys:String x:Key="Save_Export">Export</sys:String>
+    <sys:String x:Key="Save_Format">Format</sys:String>
+    <sys:String x:Key="Save_ExportPDF">Export to PDF</sys:String>
+    <sys:String x:Key="Save_ExportExcel">Export to Excel</sys:String>
+    <sys:String x:Key="Save_Subtitle">Choose a file format to export calculation results</sys:String>
+
+    <!--  VIEW PAGE  -->
+    <sys:String x:Key="View_Documents">Documents</sys:String>
+    <sys:String x:Key="View_6-2008">GOST 31371.6-2008</sys:String>
+    <sys:String x:Key="View_Subtitle">Regulatory documentation and measurement method standards</sys:String>
+
+    <!--  SETTING PAGE  -->
+    <sys:String x:Key="Settings_Title">Settings</sys:String>
+    <sys:String x:Key="Settings_Language">Language</sys:String>
+    <sys:String x:Key="Settings_Rus">Russian</sys:String>
+    <sys:String x:Key="Settings_Eng">English</sys:String>
+    <sys:String x:Key="Settings_Theme">Theme</sys:String>
+    <sys:String x:Key="Settings_Light">Light</sys:String>
+    <sys:String x:Key="Settings_Dark">Dark</sys:String>
+    <sys:String x:Key="Settings_Saved">Settings applied</sys:String>
+    <sys:String x:Key="Settings_Subtitle">Interface language and appearance settings</sys:String>
+
+    <!--  NOTIFICATION  -->
+    <sys:String x:Key="Sum_Not_100">The sum does not equal 100%</sys:String>
+    <sys:String x:Key="Sum_Actual">Result:</sys:String>
+    <sys:String x:Key="Gost_Error">Does not comply with GOST</sys:String>
+
+    <!--  SULFUR PAGE  -->
+    <sys:String x:Key="Sulfur_Hydrogen">Hydrogen sulfide</sys:String>
+    <sys:String x:Key="Sulfur_Methanethiol">Methanethiol</sys:String>
+    <sys:String x:Key="Sulfur_Methylmercaptan">Methyl mercaptan</sys:String>
+    <sys:String x:Key="Sulfur_Ethanethiol">Ethanethiol</sys:String>
+    <sys:String x:Key="Sulfur_Ethylmercaptan">Ethyl mercaptan</sys:String>
+    <sys:String x:Key="Sulfur_Propanethiol">Propanethiol</sys:String>
+    <sys:String x:Key="Sulfur_Propylmercaptan">Propyl mercaptan</sys:String>
+    <sys:String x:Key="Sulfur_Isopropanethiol">Isopropanethiol</sys:String>
+    <sys:String x:Key="Sulfur_Isopropylmercaptan">Isopropyl mercaptan</sys:String>
+    <sys:String x:Key="Sulfur_Butanethiol">Butanethiol</sys:String>
+    <sys:String x:Key="Sulfur_Butylmercaptan">Butyl mercaptan</sys:String>
+    <sys:String x:Key="Sulfur_sec-Butanethiol">sec-Butanethiolл</sys:String>
+    <sys:String x:Key="Sulfur_sec-Butylmercaptan">sec-Butyl mercaptan</sys:String>
+    <sys:String x:Key="Sulfur_tert-Butylthiol">tert-Butylthiol</sys:String>
+    <sys:String x:Key="Sulfur_tert-Butylmercaptan">tert-Butyl mercaptan</sys:String>
+    <sys:String x:Key="Sulfur_Isobutanol">Isobutanol</sys:String>
+    <sys:String x:Key="Sulfur_Isobutylmercaptan">Isobutyl mercaptan</sys:String>
+    <sys:String x:Key="Sulfur_Carbonylsulfide">Carbonyl sulfide</sys:String>
+    <sys:String x:Key="Sulfur_mgm3">mg/m³</sys:String>
+
+    <!--  Converter  -->
+    <sys:String x:Key="Converter_Formula">Formula</sys:String>
+    <sys:String x:Key="Converter_Beta">β, mg/m³</sys:String>
+    <sys:String x:Key="Converter_Clear">Clear</sys:String>
+    <sys:String x:Key="Converter_1propanthiol">1-propanethiol</sys:String>
+    <sys:String x:Key="Converter_2propanthiol">2-propanethiol</sys:String>
+    <sys:String x:Key="Converter_1butanethiol">1-butanethiol</sys:String>
+    <sys:String x:Key="Converter_2methyl_2propanthiol">2-methyl-2-propanethiol</sys:String>
+    <sys:String x:Key="Converter_2methyl_1propanthiol">2-methyl-1-propanethiol</sys:String>
+    <sys:String x:Key="Converter_2butanethiol">2-butanethiol</sys:String>
+    <sys:String x:Key="Converter_Total_Sulfur">Total mercaptan sulfur</sys:String>
+    <sys:String x:Key="App_AlreadyRunningTitle">Application is already running</sys:String>
+    <sys:String x:Key="App_AlreadyRunningMessage" xml:space="preserve">An instance of GateChecker is already open.&#10;Close this window to continue.</sys:String>
+
+</ResourceDictionary>

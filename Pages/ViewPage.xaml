@@ -1,0 +1,352 @@
+<Page
+    x:Class="GateChecker.Pages.ViewPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+    Background="{DynamicResource Background}">
+
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition x:Name="RightSidebarColumn" Width="230" />
+        </Grid.ColumnDefinitions>
+
+        <!--  ЛЕВАЯ ОБЛАСТЬ: PDF VIEWER  -->
+        <Border
+            Grid.Column="0"
+            Margin="20"
+            Padding="0"
+            Background="{DynamicResource HeaderBrush}"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="1">
+
+            <wv2:WebView2
+                x:Name="PdfViewer"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch" />
+
+        </Border>
+
+        <!--  ПРАВАЯ ПАНЕЛЬ ДОКУМЕНТОВ  -->
+        <Border
+            x:Name="RightSidebar"
+            Grid.Column="1"
+            Padding="0"
+            Background="{DynamicResource HeaderBrush}">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!--  СПИСОК ГОСТОВ  -->
+                <StackPanel
+                    x:Name="RightSidebarMenu"
+                    Grid.Row="0"
+                    Margin="15,15,15,0">
+
+                    <!--  ГОСТ 31371.6-2008  -->
+                    <Button
+                        x:Name="Document1Button"
+                        Height="35"
+                        Margin="0,0,0,2"
+                        BorderBrush="{DynamicResource GreenBrush}"
+                        BorderThickness="3,0,0,0"
+                        Click="Document1Button_Click"
+                        Style="{StaticResource MenuButtonStyle}">
+
+                        <Grid HorizontalAlignment="Stretch">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                x:Name="Document1Indicator"
+                                Grid.Column="0"
+                                Width="3"
+                                Height="18"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource GreenBrush}"
+                                CornerRadius="4" />
+
+                            <TextBlock
+                                x:Name="Document1Text"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource SidebarForegroundBrush}"
+                                Text="{DynamicResource View_6-2008}" />
+                        </Grid>
+
+                    </Button>
+
+                    <!--  ГОСТ 31371.7-2008  -->
+                    <Button
+                        x:Name="Document2Button"
+                        Height="35"
+                        Margin="0,10,0,2"
+                        BorderBrush="{DynamicResource MutedTextBrush}"
+                        BorderThickness="3,0,0,0"
+                        Click="Document2Button_Click"
+                        Style="{StaticResource MenuButtonStyle}">
+
+                        <Grid HorizontalAlignment="Stretch">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                x:Name="Document2Indicator"
+                                Grid.Column="0"
+                                Width="3"
+                                Height="18"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource MutedTextBrush}"
+                                CornerRadius="4" />
+
+                            <TextBlock
+                                x:Name="Document2Text"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource SidebarForegroundBrush}"
+                                Text="{DynamicResource Method_2008}" />
+                        </Grid>
+
+                    </Button>
+
+                    <!--  ГОСТ 31371.7-2020  -->
+                    <Button
+                        x:Name="Document3Button"
+                        Height="35"
+                        Margin="0,10,0,2"
+                        BorderBrush="{DynamicResource MutedTextBrush}"
+                        BorderThickness="3,0,0,0"
+                        Click="Document3Button_Click"
+                        Style="{StaticResource MenuButtonStyle}">
+
+                        <Grid HorizontalAlignment="Stretch">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                x:Name="Document3Indicator"
+                                Grid.Column="0"
+                                Width="3"
+                                Height="18"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource MutedTextBrush}"
+                                CornerRadius="4" />
+
+                            <TextBlock
+                                x:Name="Document3Text"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource SidebarForegroundBrush}"
+                                Text="{DynamicResource Method_2020}" />
+                        </Grid>
+
+                    </Button>
+
+                    <!--  ГОСТ 53367-2009  -->
+                    <Button
+                        x:Name="Document4Button"
+                        Height="35"
+                        Margin="0,10,0,2"
+                        BorderBrush="{DynamicResource MutedTextBrush}"
+                        BorderThickness="3,0,0,0"
+                        Click="Document4Button_Click"
+                        Style="{StaticResource MenuButtonStyle}">
+
+                        <Grid HorizontalAlignment="Stretch">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                x:Name="Document4Indicator"
+                                Grid.Column="0"
+                                Width="3"
+                                Height="18"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource MutedTextBrush}"
+                                CornerRadius="4" />
+
+                            <TextBlock
+                                x:Name="Document4Text"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource SidebarForegroundBrush}"
+                                Text="{DynamicResource Method_53367}" />
+                        </Grid>
+
+                    </Button>
+
+                    <!--  ГОСТ 34723-2021  -->
+                    <Button
+                        x:Name="Document5Button"
+                        Height="35"
+                        Margin="0,10,0,2"
+                        BorderBrush="{DynamicResource MutedTextBrush}"
+                        BorderThickness="3,0,0,0"
+                        Click="Document5Button_Click"
+                        Style="{StaticResource MenuButtonStyle}">
+
+                        <Grid HorizontalAlignment="Stretch">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                x:Name="Document5Indicator"
+                                Grid.Column="0"
+                                Width="3"
+                                Height="18"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource MutedTextBrush}"
+                                CornerRadius="4" />
+
+                            <TextBlock
+                                x:Name="Document5Text"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource SidebarForegroundBrush}"
+                                Text="{DynamicResource Method_34723}" />
+                        </Grid>
+
+                    </Button>
+
+                </StackPanel>
+
+                <!--  НИЖНЯЯ ПАНЕЛЬ: СВЕРНУТЬ  -->
+                <StackPanel
+                    x:Name="RightSidebarBottom"
+                    Grid.Row="1"
+                    Margin="15,15,15,10">
+
+                    <Button
+                        x:Name="RightSidebarToggleButton"
+                        Height="35"
+                        Margin="0,0,0,0"
+                        Click="RightSidebarToggleButton_Click"
+                        Style="{StaticResource MenuButtonStyle}">
+
+                        <Grid HorizontalAlignment="Stretch">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="28" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Viewbox
+                                x:Name="CollapseIcon"
+                                Width="21"
+                                Height="21"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+
+                                <Canvas
+                                    Width="24"
+                                    Height="24"
+                                    Background="Transparent">
+
+                                    <Rectangle
+                                        Canvas.Left="2"
+                                        Canvas.Top="2"
+                                        Width="20"
+                                        Height="20"
+                                        Fill="Transparent"
+                                        RadiusX="5"
+                                        RadiusY="5"
+                                        Stroke="{DynamicResource SidebarForegroundBrush}"
+                                        StrokeThickness="1.5" />
+
+                                    <Ellipse
+                                        Canvas.Left="5.8"
+                                        Canvas.Top="10.8"
+                                        Width="2.5"
+                                        Height="2.5"
+                                        Fill="{DynamicResource SidebarForegroundBrush}" />
+
+                                    <Ellipse
+                                        Canvas.Left="10.8"
+                                        Canvas.Top="10.8"
+                                        Width="2.5"
+                                        Height="2.5"
+                                        Fill="{DynamicResource SidebarForegroundBrush}" />
+
+                                    <Ellipse
+                                        Canvas.Left="15.8"
+                                        Canvas.Top="10.8"
+                                        Width="2.5"
+                                        Height="2.5"
+                                        Fill="{DynamicResource SidebarForegroundBrush}" />
+                                </Canvas>
+
+                            </Viewbox>
+
+                            <TextBlock
+                                x:Name="RightSidebarToggleText"
+                                Grid.Column="1"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="Medium"
+                                Foreground="{DynamicResource SidebarForegroundBrush}"
+                                Text="{DynamicResource Sidebar_Collapse}" />
+
+                        </Grid>
+
+                    </Button>
+
+                </StackPanel>
+
+                <!--  SIDEBAR BORDER  -->
+                <Border
+                    Grid.Row="0"
+                    Grid.RowSpan="2"
+                    Width="1"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Stretch"
+                    Panel.ZIndex="100"
+                    Background="{DynamicResource BorderBrush}" />
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</Page>

@@ -1,0 +1,769 @@
+<Page
+    x:Class="GateChecker.Pages.ConverterPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
+    Background="{DynamicResource Background}"
+    PreviewKeyDown="Page_PreviewKeyDown">
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <!--  0: Хлебные крошки (путь страницы)  -->
+            <RowDefinition Height="Auto" />
+            <!--  1: Таблица (занимает всё доступное пространство, прижата к верху)  -->
+            <RowDefinition Height="*" />
+            <!--  2: Футер с разделительной чертой и кнопками в самом низу  -->
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  0. ПУТЬ СТРАНИЦЫ (BREADCRUMBS)  -->
+        <StackPanel
+            Grid.Row="0"
+            Margin="55,30,50,20"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Orientation="Horizontal">
+
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="18"
+                FontWeight="Medium"
+                Foreground="{DynamicResource SubtleTextBrush}"
+                Text="{DynamicResource Home_Breadcrumbs}" />
+
+            <TextBlock
+                Margin="5,0,0,0"
+                VerticalAlignment="Center"
+                FontSize="18"
+                FontWeight="SemiBold"
+                Foreground="{DynamicResource MutedTextBrush}"
+                Text="{DynamicResource Sidebar_Converter}" />
+
+            <!--  Tooltip  -->
+            <Grid
+                Margin="8,2,0,0"
+                VerticalAlignment="Center"
+                Background="Transparent"
+                Cursor="Help"
+                ToolTipService.InitialShowDelay="0">
+
+                <Grid.ToolTip>
+                    <ToolTip Content="{DynamicResource Home_Tooltip_Converter}" Style="{StaticResource InfoToolTipStyle}" />
+                </Grid.ToolTip>
+
+                <Viewbox
+                    Width="16"
+                    Height="16"
+                    IsHitTestVisible="False">
+                    <Canvas Width="22" Height="22">
+
+                        <!--  Полупрозрачная подложка  -->
+                        <Rectangle
+                            Width="21.5"
+                            Height="21.5"
+                            Fill="{DynamicResource MutedTextBrush}"
+                            Opacity="0.22"
+                            RadiusX="5.75"
+                            RadiusY="5.75" />
+
+                        <!--  Буква i  -->
+                        <Path
+                            Data="M 11.25,9.75 L 11.25,15.75 M 9.25,9.75 L 11.25,9.75 M 11.25,5.75 L 11.25,6.75"
+                            Stroke="{DynamicResource TextBrush}"
+                            StrokeEndLineCap="Round"
+                            StrokeLineJoin="Round"
+                            StrokeStartLineCap="Round"
+                            StrokeThickness="1.5" />
+
+                    </Canvas>
+                </Viewbox>
+
+            </Grid>
+
+        </StackPanel>
+
+        <!--  1. SCROLLVIEWER ДЛЯ ТАБЛИЦЫ  -->
+        <ScrollViewer
+            x:Name="CellsScrollViewer"
+            Grid.Row="1"
+            Margin="55,20,50,20"
+            VerticalAlignment="Top"
+            HorizontalScrollBarVisibility="Auto"
+            PreviewMouseWheel="CellsScrollViewer_PreviewMouseWheel"
+            VerticalScrollBarVisibility="Auto">
+
+            <!--  CONVERTER TABLE  -->
+
+            <!--  CONVERTER TABLE  -->
+            <Border
+                HorizontalAlignment="Left"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1,1,0,0">
+
+                <Grid x:Name="ConverterTable" Height="Auto">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="270" />
+                        <ColumnDefinition Width="270" />
+                        <ColumnDefinition Width="270" />
+                        <ColumnDefinition Width="270" />
+                        <ColumnDefinition Width="270" />
+                        <ColumnDefinition Width="270" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+
+                    <!--  TABLE HEADER  -->
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ConverterHeaderText}"
+                            Text="{DynamicResource Home_Components}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="0,0"
+                            Style="{StaticResource ConverterHeaderText}"
+                            Text="{DynamicResource Converter_Formula}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            Style="{StaticResource ConverterHeaderText}"
+                            Text="{DynamicResource Converter_Beta}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="3"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock
+                            Margin="0"
+                            Style="{StaticResource ConverterHeaderText}"
+                            Text="{DynamicResource Home_Mole_Fraction}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="4"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock
+                            Margin="0"
+                            Style="{StaticResource ConverterHeaderText}"
+                            Text="ppm" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="5"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock
+                            Margin="0"
+                            Style="{StaticResource ConverterHeaderText}"
+                            Text="{DynamicResource Sulfur_mgm3}" />
+                    </Border>
+
+                    <!--  1. HYDROGEN SULFIDE  -->
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ConverterCellText}"
+                            Text="{DynamicResource Sulfur_Hydrogen}" />
+
+                    </Border>
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="H₂S" />
+
+                    </Border>
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="1,42" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="3"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="H2SInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="4"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="H2SPpmInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="5"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock x:Name="H2SResult" Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+                    <!--  2. METHANETHIOL  -->
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ConverterCellText}"
+                            Text="{DynamicResource Sulfur_Methanethiol}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="CH₃SH" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="2"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="2,00" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="3"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="CH3SHInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="4"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="CH3SHPpmInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="5"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock x:Name="CH3SHResult" Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+                    <!--  3. ETHANETHIOL  -->
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ConverterCellText}"
+                            Text="{DynamicResource Sulfur_Ethanethiol}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="C₂H₅SH" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="2"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="2,58" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="3"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="C2H5SHInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="4"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="C2H5SHPpmInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="5"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock x:Name="C2H5SHResult" Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+                    <!--  4. 1-PROPANETHIOL  -->
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="0"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ConverterCellText}"
+                            Text="{DynamicResource Converter_1propanthiol}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="1"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="C₃H₇SH" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="2"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="3,17" />
+                    </Border>
+
+                    <!--  Окончание 4. 1-PROPANETHIOL  -->
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="3"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="C3H7SHInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="4"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="C3H7SHPpmInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="5"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock x:Name="C3H7SHResult" Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+                    <!--  5. 2-PROPANETHIOL  -->
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="0"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ConverterCellText}"
+                            Text="{DynamicResource Converter_2propanthiol}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="1"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="i-C₃H₇SH" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="2"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="3,17" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="3"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="IC3H7SHInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="4"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="IC3H7SHPpmInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="5"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock x:Name="IC3H7SHResult" Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+                    <!--  6. 1-BUTANETHIOL  -->
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="0"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ConverterCellText}"
+                            Text="{DynamicResource Converter_1butanethiol}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="1"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="C₄H₉SH" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="2"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="3,75" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="3"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="C4H9SHInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="4"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="C4H9SHPpmInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="5"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock x:Name="C4H9SHResult" Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+                    <!--  7. 2-METHYL-2-PROPANETHIOL  -->
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="0"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ConverterCellText}"
+                            Text="{DynamicResource Converter_2methyl_2propanthiol}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="1"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="tert-C₄H₉SH" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="2"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="3,75" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="3"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="TertC4H9SHInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="4"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="TertC4H9SHPpmInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="5"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock x:Name="TertC4H9SHResult" Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+                    <!--  8. 2-METHYL-1-PROPANETHIOL  -->
+                    <Border
+                        Grid.Row="8"
+                        Grid.Column="0"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ConverterCellText}"
+                            Text="{DynamicResource Converter_2methyl_1propanthiol}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="8"
+                        Grid.Column="1"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="i-C₄H₉SH" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="8"
+                        Grid.Column="2"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="3,75" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="8"
+                        Grid.Column="3"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="IC4H9SHInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="8"
+                        Grid.Column="4"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="IC4H9SHPpmInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="8"
+                        Grid.Column="5"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock x:Name="IC4H9SHResult" Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+                    <!--  9. 2-BUTANETHIOL  -->
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="0"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ConverterCellText}"
+                            Text="{DynamicResource Converter_2butanethiol}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="1"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="sec-C₄H₉SH" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="2"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="3,75" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="3"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="SecC4H9SHInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="4"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="SecC4H9SHPpmInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="9"
+                        Grid.Column="5"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock x:Name="SecC4H9SHResult" Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+                    <!--  10. CARBONYL SULFIDE  -->
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="0"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ConverterCellText}"
+                            Text="{DynamicResource Sulfur_Carbonylsulfide}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="1"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="COS" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="2"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock Style="{StaticResource ConverterCellText}" Text="2,50" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="3"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="COSInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="4"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBox x:Name="COSPpmInput" Style="{StaticResource ConverterInputStyle}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="10"
+                        Grid.Column="5"
+                        Style="{StaticResource ConverterCellBorder}">
+                        <TextBlock x:Name="COSResult" Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+                    <!--  11. TOTAL MERCAPTAN SULFUR  -->
+                    <Border
+                        Grid.Row="11"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="3"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            Margin="8,0"
+                            HorizontalAlignment="Left"
+                            Foreground="{StaticResource TextBrush}"
+                            Style="{StaticResource ConverterCellText}"
+                            Text="{DynamicResource Converter_Total_Sulfur}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="11"
+                        Grid.Column="3"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            x:Name="MercaptansMolSum"
+                            Foreground="{StaticResource TextBrush}"
+                            Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="11"
+                        Grid.Column="4"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            x:Name="MercaptansPpmSum"
+                            Foreground="{StaticResource TextBrush}"
+                            Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="11"
+                        Grid.Column="5"
+                        Style="{StaticResource ConverterCellBorder}">
+
+                        <TextBlock
+                            x:Name="MercaptansSulfurResult"
+                            FontWeight="SemiBold"
+                            Foreground="{StaticResource TextBrush}"
+                            Style="{StaticResource ConverterCellText}" />
+                    </Border>
+
+
+                </Grid>
+
+            </Border>
+
+        </ScrollViewer>
+
+        <!--  2. ФУТЕР С РАЗДЕЛИТЕЛЬНОЙ ЧЕРТОЙ  -->
+        <Border
+            Grid.Row="2"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="0,1,0,0">
+
+            <Grid Margin="55,16,50,18">
+
+                <!--  РАССЧИТАТЬ  -->
+                <Button
+                    x:Name="CalculateButton"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Click="CalculateButton_Click"
+                    Content="{DynamicResource Home_Calculate}"
+                    MouseMove="ApproveButton_MouseMove"
+                    PreviewMouseDown="ApproveButton_PreviewMouseDown"
+                    Style="{StaticResource CalculateButtonStyle}" />
+
+                <!--  ОЧИСТИТЬ  -->
+                <Button
+                    x:Name="ClearButton"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    Click="ClearButton_Click"
+                    Content="{DynamicResource Converter_Clear}"
+                    Style="{StaticResource ClearButtonStyle}" />
+
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</Page>

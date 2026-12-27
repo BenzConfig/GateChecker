@@ -1,0 +1,36 @@
+<Application
+    x:Class="GateChecker.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Application.Resources>
+
+
+
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+
+                <!--  FONTS (СТРОГО ПЕРВЫМ)  -->
+                <ResourceDictionary Source="/Styles/Fonts.xaml" />
+
+                <!--  THEME  -->
+                <ResourceDictionary Source="/Resources/Themes/DarkTheme.xaml" />
+
+                <!--  STYLES  -->
+                <ResourceDictionary Source="/Styles/Text.xaml" />
+                <ResourceDictionary Source="/Styles/Buttons.xaml" />
+                <ResourceDictionary Source="/Styles/Tables.xaml" />
+                <ResourceDictionary Source="/Styles/WindowControl.xaml" />
+                <ResourceDictionary Source="/Styles/Tooltips.xaml" />
+                <ResourceDictionary Source="/Styles/Converter.xaml" />
+                <ResourceDictionary Source="/Styles/ScrollBars.xaml" />
+
+                <!--  LANGUAGE  -->
+                <ResourceDictionary Source="/Resources/Languages/Russian.xaml" />
+
+
+
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

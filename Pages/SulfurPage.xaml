@@ -1,0 +1,795 @@
+<Page
+    x:Class="GateChecker.Pages.SulfurPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
+    Background="{DynamicResource Background}"
+    PreviewKeyDown="Window_KeyDown">
+
+    <Grid>
+
+        <!--  СЛОЙ 1: ОСНОВНОЙ КОНТЕНТ СТРАНИЦЫ  -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <!--  0: Хлебные крошки (путь страницы)  -->
+                <RowDefinition Height="Auto" />
+                <!--  1: Таблица (занимает всё доступное пространство, прижата к верху)  -->
+                <RowDefinition Height="*" />
+                <!--  2: Футер с разделительной чертой и кнопками в самом низу  -->
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!--  0. ПУТЬ СТРАНИЦЫ (BREADCRUMBS)  -->
+            <StackPanel
+                x:Name="CalculatePanel1"
+                Grid.Row="0"
+                Margin="55,30,50,20"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Orientation="Horizontal">
+
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    FontWeight="Medium"
+                    Foreground="{DynamicResource SubtleTextBrush}"
+                    Text="{DynamicResource Home_Breadcrumbs}" />
+
+                <TextBlock
+                    Margin="5,0,0,0"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource MutedTextBrush}"
+                    Text="{DynamicResource Home_GOST}" />
+
+                <TextBlock
+                    x:Name="SelectedMethodText"
+                    Margin="3,0,0,0"
+                    VerticalAlignment="Center"
+                    FontSize="18"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource GreenBrush}"
+                    Text="" />
+
+            </StackPanel>
+
+            <!--  1. TABLE  -->
+            <ScrollViewer
+                x:Name="CellsScrollViewer"
+                Grid.Row="1"
+                Margin="55,20,50,20"
+                VerticalAlignment="Top"
+                HorizontalScrollBarVisibility="Auto"
+                PreviewMouseWheel="CellsScrollViewer_PreviewMouseWheel"
+                VerticalScrollBarVisibility="Auto">
+
+                <Grid
+                    x:Name="TableGrid"
+                    Width="Auto"
+                    HorizontalAlignment="Left">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!--  TABLES  -->
+                    <Grid x:Name="DataTableGrid" Grid.Row="0">
+
+                        <Grid.RowDefinitions>
+                            <!--  LABELS  -->
+                            <RowDefinition Height="30" />
+
+                            <!--  TABLE  -->
+                            <RowDefinition Height="35" />
+                            <RowDefinition Height="35" />
+                            <RowDefinition Height="35" />
+                            <RowDefinition Height="35" />
+                            <RowDefinition Height="35" />
+                            <RowDefinition Height="35" />
+                            <RowDefinition Height="35" />
+                            <RowDefinition Height="35" />
+                            <RowDefinition Height="35" />
+                            <RowDefinition Height="35" />
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="270" />
+                            <ColumnDefinition Width="270" />
+                            <ColumnDefinition Width="270" />
+                            <ColumnDefinition Width="270" />
+                            <ColumnDefinition Width="270" />
+                            <ColumnDefinition Width="270" />
+                        </Grid.ColumnDefinitions>
+
+                        <!--  LABEL COMPONENTS  -->
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            FontSize="14"
+                            Foreground="{DynamicResource MutedTextBrush}"
+                            Text="{DynamicResource Home_Components}" />
+
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Orientation="Horizontal">
+
+                            <TextBlock
+                                FontSize="14"
+                                Foreground="{DynamicResource MutedTextBrush}"
+                                Text="{DynamicResource Home_Analysis_Passport}" />
+
+                            <TextBlock
+                                Margin="5,0,0,0"
+                                FontSize="14"
+                                Foreground="{DynamicResource SubtleTextBrush}"
+                                Text="{DynamicResource Sulfur_mgm3}" />
+
+                        </StackPanel>
+
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            FontSize="14"
+                            Foreground="{DynamicResource MutedTextBrush}"
+                            Text="{DynamicResource Home_Minimum}" />
+
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="3"
+                            FontSize="14"
+                            Foreground="{DynamicResource MutedTextBrush}"
+                            Text="{DynamicResource Home_Maximum}" />
+
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="4"
+                            Orientation="Horizontal">
+
+                            <TextBlock
+                                FontSize="14"
+                                Foreground="{DynamicResource MutedTextBrush}"
+                                Text="{DynamicResource Home_Sample_Passport}" />
+
+                            <TextBlock
+                                Margin="5,0,0,0"
+                                FontSize="14"
+                                Foreground="{DynamicResource SubtleTextBrush}"
+                                Text="{DynamicResource Sulfur_mgm3}" />
+
+                        </StackPanel>
+
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="5"
+                            FontSize="14"
+                            Foreground="{DynamicResource MutedTextBrush}"
+                            Text="{DynamicResource Home_Validity}" />
+
+
+
+                        <!--  Cероводород  -->
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                            <Grid>
+                                <TextBlock
+                                    Margin="8,0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource PrimaryTable}"
+                                    Text="{DynamicResource Sulfur_Hydrogen}" />
+
+                                <TextBlock
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource SecondaryTable}"
+                                    Text="H2S" />
+                            </Grid>
+                        </Border>
+
+                        <!--  Метилмеркаптан  -->
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                            <Grid VerticalAlignment="Center">
+
+                                <TextBlock
+                                    Margin="8,0"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource PrimaryTable}"
+                                    Text="{DynamicResource Sulfur_Methanethiol}"
+                                    ToolTipService.InitialShowDelay="0">
+
+                                    <TextBlock.ToolTip>
+                                        <ToolTip Content="{DynamicResource Sulfur_Methylmercaptan}" Style="{StaticResource InfoToolTipStyle}" />
+                                    </TextBlock.ToolTip>
+
+                                </TextBlock>
+
+                                <TextBlock
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource SecondaryTable}"
+                                    Text="CH3SH" />
+
+                            </Grid>
+                        </Border>
+
+                        <!--  Этантиол  -->
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                            <Grid VerticalAlignment="Center">
+
+                                <TextBlock
+                                    Margin="8,0"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource PrimaryTable}"
+                                    Text="{DynamicResource Sulfur_Ethanethiol}"
+                                    ToolTipService.InitialShowDelay="0">
+
+                                    <TextBlock.ToolTip>
+                                        <ToolTip Content="{DynamicResource Sulfur_Ethylmercaptan}" Style="{StaticResource InfoToolTipStyle}" />
+                                    </TextBlock.ToolTip>
+
+                                </TextBlock>
+
+                                <TextBlock
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource SecondaryTable}"
+                                    Text="C2H5HS" />
+
+                            </Grid>
+                        </Border>
+
+                        <!--  Пропантиол  -->
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                            <Grid VerticalAlignment="Center">
+
+                                <TextBlock
+                                    Margin="8,0"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource PrimaryTable}"
+                                    Text="{DynamicResource Sulfur_Propanethiol}"
+                                    ToolTipService.InitialShowDelay="0">
+
+                                    <TextBlock.ToolTip>
+                                        <ToolTip Content="{DynamicResource Sulfur_Propylmercaptan}" Style="{StaticResource InfoToolTipStyle}" />
+                                    </TextBlock.ToolTip>
+
+                                </TextBlock>
+
+                                <TextBlock
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource SecondaryTable}"
+                                    Text="PrSH" />
+
+                            </Grid>
+                        </Border>
+
+                        <!--  Изопропантиол  -->
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                            <Grid VerticalAlignment="Center">
+
+                                <TextBlock
+                                    Margin="8,0"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource PrimaryTable}"
+                                    Text="{DynamicResource Sulfur_Isopropanethiol}"
+                                    ToolTipService.InitialShowDelay="0">
+
+                                    <TextBlock.ToolTip>
+                                        <ToolTip Content="{DynamicResource Sulfur_Isopropylmercaptan}" Style="{StaticResource InfoToolTipStyle}" />
+                                    </TextBlock.ToolTip>
+
+                                </TextBlock>
+
+                                <TextBlock
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource SecondaryTable}"
+                                    Text="i-С3Н7SН" />
+
+                            </Grid>
+                        </Border>
+
+                        <!--  Бутантиол  -->
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                            <Grid VerticalAlignment="Center">
+
+                                <TextBlock
+                                    Margin="8,0"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource PrimaryTable}"
+                                    Text="{DynamicResource Sulfur_Butanethiol}"
+                                    ToolTipService.InitialShowDelay="0">
+
+                                    <TextBlock.ToolTip>
+                                        <ToolTip Content="{DynamicResource Sulfur_Butylmercaptan}" Style="{StaticResource InfoToolTipStyle}" />
+                                    </TextBlock.ToolTip>
+
+                                </TextBlock>
+
+                                <TextBlock
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource SecondaryTable}"
+                                    Text="С4Н9SH" />
+
+                            </Grid>
+                        </Border>
+
+                        <!--  Втор-бутантиол  -->
+                        <Border
+                            Grid.Row="7"
+                            Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                            <Grid VerticalAlignment="Center">
+
+                                <TextBlock
+                                    Margin="8,0"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource PrimaryTable}"
+                                    Text="{DynamicResource Sulfur_sec-Butanethiol}"
+                                    ToolTipService.InitialShowDelay="0">
+
+                                    <TextBlock.ToolTip>
+                                        <ToolTip Content="{DynamicResource Sulfur_sec-Butylmercaptan}" Style="{StaticResource InfoToolTipStyle}" />
+                                    </TextBlock.ToolTip>
+
+                                </TextBlock>
+
+                                <TextBlock
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource SecondaryTable}"
+                                    Text="sec-С4Н9SH" />
+
+                            </Grid>
+                        </Border>
+
+                        <!--  Трет-бутантиол  -->
+                        <Border
+                            Grid.Row="8"
+                            Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                            <Grid VerticalAlignment="Center">
+
+                                <TextBlock
+                                    Margin="8,0"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource PrimaryTable}"
+                                    Text="{DynamicResource Sulfur_tert-Butylthiol}"
+                                    ToolTipService.InitialShowDelay="0">
+
+                                    <TextBlock.ToolTip>
+                                        <ToolTip Content="{DynamicResource Sulfur_tert-Butylmercaptan}" Style="{StaticResource InfoToolTipStyle}" />
+                                    </TextBlock.ToolTip>
+
+                                </TextBlock>
+
+                                <TextBlock
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource SecondaryTable}"
+                                    Text="tert-С4Н9SH" />
+
+                            </Grid>
+                        </Border>
+
+                        <!--  Изобутантиол  -->
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                            <Grid VerticalAlignment="Center">
+
+                                <TextBlock
+                                    Margin="8,0"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource PrimaryTable}"
+                                    Text="{DynamicResource Sulfur_Isobutanol}"
+                                    ToolTipService.InitialShowDelay="0">
+
+                                    <TextBlock.ToolTip>
+                                        <ToolTip Content="{DynamicResource Sulfur_Isobutylmercaptan}" Style="{StaticResource InfoToolTipStyle}" />
+                                    </TextBlock.ToolTip>
+
+                                </TextBlock>
+
+                                <TextBlock
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource SecondaryTable}"
+                                    Text="i-С4Н9SH" />
+
+                            </Grid>
+                        </Border>
+
+                        <!--  Карбонилсульфид  -->
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="0"
+                            Style="{StaticResource TableCellStyle}">
+                            <Grid>
+                                <TextBlock
+                                    Margin="8,0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource PrimaryTable}"
+                                    Text="{DynamicResource Sulfur_Carbonylsulfide}" />
+
+                                <TextBlock
+                                    Margin="0,0,10,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource SecondaryTable}"
+                                    Text="COS" />
+                            </Grid>
+                        </Border>
+
+                        <!--  EMPTY DATA CELLS  -->
+                        <TextBox
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="5"
+                            Grid.Column="1"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="6"
+                            Grid.Column="1"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="7"
+                            Grid.Column="1"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="8"
+                            Grid.Column="1"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="9"
+                            Grid.Column="1"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="10"
+                            Grid.Column="1"
+                            Style="{StaticResource TableInput}" />
+
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="2"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="2"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="2"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="2"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="2"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="7"
+                            Grid.Column="2"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="8"
+                            Grid.Column="2"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="2"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="2"
+                            Style="{StaticResource TableCellStyle}" />
+
+
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="3"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="3"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="3"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="3"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="3"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="3"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="7"
+                            Grid.Column="3"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="8"
+                            Grid.Column="3"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="3"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="3"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <TextBox
+                            Grid.Row="1"
+                            Grid.Column="4"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="2"
+                            Grid.Column="4"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="3"
+                            Grid.Column="4"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="4"
+                            Grid.Column="4"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="5"
+                            Grid.Column="4"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="6"
+                            Grid.Column="4"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="7"
+                            Grid.Column="4"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="8"
+                            Grid.Column="4"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="9"
+                            Grid.Column="4"
+                            Style="{StaticResource TableInput}" />
+
+                        <TextBox
+                            Grid.Row="10"
+                            Grid.Column="4"
+                            Style="{StaticResource TableInput}" />
+
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="5"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="5"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="5"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="5"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="5"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="5"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="7"
+                            Grid.Column="5"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="8"
+                            Grid.Column="5"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="5"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="5"
+                            Style="{StaticResource TableCellStyle}" />
+
+                        <!--  TABLE BORDER (в самом низу DataTableGrid)  -->
+                        <Border
+                            Grid.Row="1"
+                            Grid.RowSpan="10"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="6"
+                            Panel.ZIndex="10"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1,1,0,0"
+                            IsHitTestVisible="False" />
+
+                    </Grid>
+
+                </Grid>
+
+            </ScrollViewer>
+
+            <!--  2. ФУТЕР С РАЗДЕЛИТЕЛЬНОЙ ЧЕРТОЙ  -->
+            <Border
+                Grid.Row="2"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,1,0,0">
+
+                <Grid Margin="55,16,50,18">
+
+                    <!--  РАССЧИТАТЬ  -->
+                    <Button
+                        x:Name="CalculateButton"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Click="CalculateButton_Click"
+                        Content="{DynamicResource Home_Calculate}"
+                        MouseMove="ApproveButton_MouseMove"
+                        PreviewMouseDown="ApproveButton_PreviewMouseDown"
+                        Style="{StaticResource CalculateButtonStyle}" />
+
+                    <!--  ОЧИСТИТЬ  -->
+                    <Button
+                        x:Name="ClearButton"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        Click="ClearButton_Click"
+                        Content="{DynamicResource Converter_Clear}"
+                        Style="{StaticResource ClearButtonStyle}" />
+                </Grid>
+            </Border>
+
+        </Grid>
+
+        <!--  СЛОЙ 2: OVERLAY ДЛЯ УВЕДОМЛЕНИЙ  -->
+        <Grid Panel.ZIndex="100" IsHitTestVisible="False">
+
+            <Border
+                x:Name="WarningNotification"
+                Width="360"
+                Margin="0,0,15,15"
+                Padding="18,14"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Background="{DynamicResource OverlayBackgroundBrush}"
+                BorderBrush="{DynamicResource RedBrush}"
+                BorderThickness="1.5"
+                CornerRadius="8"
+                IsHitTestVisible="True"
+                Visibility="Collapsed">
+
+                <StackPanel Orientation="Horizontal">
+
+                    <TextBlock
+                        Margin="0,0,12,0"
+                        VerticalAlignment="Center"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Foreground="{DynamicResource RedBrush}"
+                        Text="!" />
+
+                    <TextBlock
+                        x:Name="WarningMessage"
+                        VerticalAlignment="Center"
+                        FontFamily="{StaticResource ManropeFont}"
+                        FontSize="14"
+                        FontWeight="Medium"
+                        Foreground="{DynamicResource OverlayTextBrush}"
+                        TextWrapping="Wrap" />
+
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</Page>
