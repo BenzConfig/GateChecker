@@ -24,7 +24,6 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        // Загружаем тему и язык до показа любого окна, чтобы уведомление было в актуальной теме
         ThemeManager.Load();
         LanguageManager.Load();
         HomePagePreference.Load();

@@ -1,26 +1,25 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-	
 		<OutputType>WinExe</OutputType>
 		<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+		<UseWPF>true</UseWPF>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
-		<UseWPF>true</UseWPF>
+
 		<ApplicationIcon>Assets\Images\App.ico</ApplicationIcon>
+		<SatelliteResourceLanguages>ru;en</SatelliteResourceLanguages>
 		<DebugType>none</DebugType>
 		<DebugSymbols>false</DebugSymbols>
-		<InvariantGlobalization>false</InvariantGlobalization>
-		<SatelliteResourceLanguages>ru;en</SatelliteResourceLanguages>
-		<Version>1.0.2</Version>
-		<FileVersion>1.0.2.0</FileVersion>
-		<AssemblyName>GateChecker Beta</AssemblyName>
-		<AssemblyTitle>GateChecker Beta</AssemblyTitle>
-		<AssemblyProduct>GateChecker Beta</AssemblyProduct>
-		<AssemblyCompany>NRG</AssemblyCompany>
-		<Copyright>© 2026 NRG'S. All rights reserved.</Copyright>
-	</PropertyGroup>
 
+		<Version>1.0.1</Version>
+		<FileVersion>1.0.1.0</FileVersion>
+		<AssemblyName>GateChecker</AssemblyName>
+		<AssemblyTitle>GateChecker</AssemblyTitle>
+		<AssemblyProduct>GateChecker</AssemblyProduct>
+		<AssemblyCompany>NRG Platform</AssemblyCompany>
+		<Copyright>© 2026 NRG Platform</Copyright>
+	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="ClosedXML" Version="0.105.1" />
@@ -29,15 +28,7 @@
 		<PackageReference Include="SharpVectors" Version="1.8.6" />
 	</ItemGroup>
 
-	<!-- Исключаем черновики и неиспользуемые папки -->
-	<ItemGroup>
-		<Compile Remove="Infrastructure\LanguageManager - Копировать.cs" />
-		<Compile Remove="Infrastructure\SidebarButton.cs" />
-		<Page Remove="Styles\Colors.xaml" />
-		<Page Remove="Styles\TextBoxes.xaml" />
-	</ItemGroup>
-
-	<!-- Вшиваем шрифты и изображения в сборку одной маской -->
+	<!-- Вшиваем шрифты и все изображения в сборку -->
 	<ItemGroup>
 		<Resource Include="Assets\Fonts\**" />
 		<Resource Include="Assets\Images\**" />
@@ -45,34 +36,7 @@
 
 	<!-- Копируем справочные PDF рядом с .exe -->
 	<ItemGroup>
-		<Content Include="Assets\Documents\*.pdf">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
-	</ItemGroup>
-	<ItemGroup>
-	  <Compile Remove="Assets\Images\Buttons\**" />
-	  <Compile Remove="Assets\Images\General\**" />
-	  <Compile Remove="Assets\Images\Import\**" />
-	  <EmbeddedResource Remove="Assets\Images\Buttons\**" />
-	  <EmbeddedResource Remove="Assets\Images\General\**" />
-	  <EmbeddedResource Remove="Assets\Images\Import\**" />
-	  <None Remove="Assets\Images\Buttons\**" />
-	  <None Remove="Assets\Images\General\**" />
-	  <None Remove="Assets\Images\Import\**" />
-	  <Page Remove="Assets\Images\Buttons\**" />
-	  <Page Remove="Assets\Images\General\**" />
-	  <Page Remove="Assets\Images\Import\**" />
-	  <Resource Remove="Assets\Images\Buttons\**" />
-	  <Resource Remove="Assets\Images\General\**" />
-	  <Resource Remove="Assets\Images\Import\**" />
-	</ItemGroup>
-	<ItemGroup>
-	  <Resource Update="Assets\Images\active.svg">
-	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-	  </Resource>
-	  <Resource Update="Assets\Images\App.ico">
-	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-	  </Resource>
+		<Content Include="Assets\Documents\*.pdf" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
 </Project>
