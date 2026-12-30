@@ -2,8 +2,8 @@
 
 ### Getting Started
 1. Go to the [Releases](../../releases) section on the right
-2. Download the latest executable `GateChecker.Setup.Beta.exe`
-3. Run `GateChecker.Setup.Beta.exe`
+2. Download the latest executable `GateChecker.1.0.1exe`
+3. Run `GateChecker.1.0.1.exe`
 
 ### Building from Source
 1. Clone the repository or download the source code as a ZIP archive
