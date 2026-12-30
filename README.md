@@ -2,7 +2,7 @@
 
 ### Getting Started
 1. Go to the [Releases](../../releases) section on the right
-2. Download the latest executable `GateChecker.1.0.1exe`
+2. Download the latest executable `GateChecker.1.0.1.exe`
 3. Run `GateChecker.1.0.1.exe`
 
 ### Building from Source
