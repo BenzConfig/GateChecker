@@ -12,7 +12,6 @@
             <ColumnDefinition x:Name="RightSidebarColumn" Width="230" />
         </Grid.ColumnDefinitions>
 
-        <!--  ЛЕВАЯ ОБЛАСТЬ: PDF VIEWER  -->
         <Border
             Grid.Column="0"
             Margin="20"
@@ -28,7 +27,6 @@
 
         </Border>
 
-        <!--  ПРАВАЯ ПАНЕЛЬ ДОКУМЕНТОВ  -->
         <Border
             x:Name="RightSidebar"
             Grid.Column="1"
@@ -42,13 +40,11 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!--  СПИСОК ГОСТОВ  -->
                 <StackPanel
                     x:Name="RightSidebarMenu"
                     Grid.Row="0"
                     Margin="15,15,15,0">
 
-                    <!--  ГОСТ 31371.6-2008  -->
                     <Button
                         x:Name="Document1Button"
                         Height="35"
@@ -88,7 +84,6 @@
 
                     </Button>
 
-                    <!--  ГОСТ 31371.7-2008  -->
                     <Button
                         x:Name="Document2Button"
                         Height="35"
@@ -128,7 +123,6 @@
 
                     </Button>
 
-                    <!--  ГОСТ 31371.7-2020  -->
                     <Button
                         x:Name="Document3Button"
                         Height="35"
@@ -168,7 +162,6 @@
 
                     </Button>
 
-                    <!--  ГОСТ 53367-2009  -->
                     <Button
                         x:Name="Document4Button"
                         Height="35"
@@ -208,7 +201,6 @@
 
                     </Button>
 
-                    <!--  ГОСТ 34723-2021  -->
                     <Button
                         x:Name="Document5Button"
                         Height="35"
@@ -250,7 +242,6 @@
 
                 </StackPanel>
 
-                <!--  НИЖНЯЯ ПАНЕЛЬ: СВЕРНУТЬ  -->
                 <StackPanel
                     x:Name="RightSidebarBottom"
                     Grid.Row="1"
@@ -333,7 +324,6 @@
 
                 </StackPanel>
 
-                <!--  SIDEBAR BORDER  -->
                 <Border
                     Grid.Row="0"
                     Grid.RowSpan="2"

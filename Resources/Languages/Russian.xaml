@@ -55,13 +55,12 @@
     <sys:String x:Key="Method_2008">ГОСТ 31371.7-2008</sys:String>
     <sys:String x:Key="Method_GeneralPage">Главная страница</sys:String>
     <sys:String x:Key="Method_ComponentComposition">Компонентный состав</sys:String>
-    <sys:String x:Key="Method_SulfurCompound">Серный состав</sys:String>
+    <sys:String x:Key="Method_SulfurCompound">Серосодержащий состав</sys:String>
     <sys:String x:Key="Method_53367">ГОСТ 53367-2009</sys:String>
     <sys:String x:Key="Method_34723">ГОСТ 34723-2021</sys:String>
     <sys:String x:Key="Method_Subtitle">Выбор активного раздела и нормативных стандартов расчёта</sys:String>
     <sys:String x:Key="Method_SelectedSuccess">{0} успешно выбран</sys:String>
     <sys:String x:Key="Method_SaveError">Не удалось сохранить настройки</sys:String>
-
 
     <!--  GRAPH PAGE  -->
     <sys:String x:Key="Graph_Tolerances">Допуски</sys:String>
@@ -71,7 +70,6 @@
     <sys:String x:Key="Graph_Unit_Mol">Мол%</sys:String>
     <sys:String x:Key="Graph_Unit_Sulfur">мг/м³</sys:String>
     <sys:String x:Key="Graph_ResetHint">Esc — сброс</sys:String>
-
 
     <!--  SAVE PAGE  -->
     <sys:String x:Key="Save_Export">Экспорт</sys:String>

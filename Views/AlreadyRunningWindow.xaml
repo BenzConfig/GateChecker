@@ -26,7 +26,6 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <!--  HEADER  -->
             <Border
                 Grid.Row="0"
                 Background="{DynamicResource HeaderBrush}"
@@ -55,7 +54,6 @@
                             Text="GateChecker" />
                     </StackPanel>
 
-                    <!--  КНОПКА ЗАКРЫТИЯ В HEADER  -->
                     <Button
                         Width="28"
                         Height="28"
@@ -100,7 +98,6 @@
                 </Grid>
             </Border>
 
-            <!--  MESSAGE  -->
             <StackPanel
                 Grid.Row="1"
                 Margin="24,18,24,10"
@@ -121,7 +118,6 @@
                     TextWrapping="Wrap" />
             </StackPanel>
 
-            <!--  BUTTON  -->
             <Button
                 Grid.Row="2"
                 Width="110"

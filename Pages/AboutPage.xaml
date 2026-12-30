@@ -15,7 +15,6 @@
 
             <Border.Background>
                 <RadialGradientBrush MappingMode="Absolute" RadiusX="100" RadiusY="100">
-
                     <GradientStop Offset="0" Color="#CC4ED17E" />
                     <GradientStop Offset="1" Color="#004ED17E" />
                 </RadialGradientBrush>
@@ -35,9 +34,7 @@
             Background="Transparent">
 
             <Grid>
-
                 <Button Click="AboutBanner_Click" Style="{StaticResource AboutWebWithReveal}">
-
                     <Image
                         Margin="20"
                         HorizontalAlignment="Center"
@@ -45,9 +42,7 @@
                         Opacity="0.8"
                         Source="{DynamicResource AboutBannerSource}"
                         Stretch="Uniform" />
-
                 </Button>
-
             </Grid>
         </Border>
 
@@ -70,10 +65,8 @@
             </Hyperlink>
 
             <LineBreak />
-            build 010127 version 1.0.5<LineBreak />
-            © 2027 NRG Platform. All rights reserved.</TextBlock>
-
-
+            version 1.0.1 build 291226<LineBreak />
+            © 2026 NRG Platform. All rights reserved.</TextBlock>
     </Grid>
 
 </Page>

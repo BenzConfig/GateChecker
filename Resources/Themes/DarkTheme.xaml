@@ -6,10 +6,8 @@
     <!--  КНОПКА ОЧИСТИТЬ  -->
     <SolidColorBrush x:Key="BackgroundClearButtonBrush" Color="#202020" />
     <SolidColorBrush x:Key="ForegroundClearButtonBrush" Color="#B7B7B7" />
-
     <SolidColorBrush x:Key="HoverBackgroundClearButtonBrush" Color="#252525" />
     <SolidColorBrush x:Key="HoverForegroundClearButtonBrush" Color="#D2D2D2" />
-
     <SolidColorBrush x:Key="PressedBackgroundClearButtonBrush" Color="#282828" />
     <SolidColorBrush x:Key="PressedForegroundClearButtonBrush" Color="#E5E5E5" />
 
@@ -55,6 +53,7 @@
     <!--  УВЕДОМЛЕНИЯ И ТУЛТИПЫ  -->
     <SolidColorBrush x:Key="OverlayBackgroundBrush" Color="#000000" />
     <SolidColorBrush x:Key="OverlayTextBrush" Color="#EAEAEA" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#FFA500" />
 
     <!--  SIDEBAR  -->
     <SolidColorBrush x:Key="SidebarForegroundBrush" Color="#9C9C9C" />
@@ -63,11 +62,6 @@
     <SolidColorBrush x:Key="CloseButtonHoverBrush" Color="#C62828" />
     <SolidColorBrush x:Key="CloseButtonPressedBrush" Color="#8E0000" />
 
-    <!--  Уведомление  -->
-    <SolidColorBrush x:Key="WarningBrush" Color="#FFA500" />
-
     <BitmapImage x:Key="AboutBannerSource" UriSource="/Assets/Images/Banners/about_dark.png" />
-
-
 
 </ResourceDictionary>

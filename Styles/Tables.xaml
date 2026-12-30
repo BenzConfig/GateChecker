@@ -1,12 +1,10 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!--  TABLE OUTPUT CELL  -->
     <Style x:Key="TableCellStyle" TargetType="Border">
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="0,0,1,1" />
     </Style>
 
-    <!--  TABLE INPUT CELL  -->
     <Style x:Key="TableInput" TargetType="TextBox">
         <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />

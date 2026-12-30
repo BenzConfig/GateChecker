@@ -7,19 +7,13 @@
     PreviewKeyDown="Window_KeyDown">
 
     <Grid>
-
-        <!--  СЛОЙ 1: ОСНОВНОЙ КОНТЕНТ СТРАНИЦЫ  -->
         <Grid>
             <Grid.RowDefinitions>
-                <!--  0: Хлебные крошки (путь страницы)  -->
                 <RowDefinition Height="Auto" />
-                <!--  1: Таблица (занимает всё доступное пространство, прижата к верху)  -->
                 <RowDefinition Height="*" />
-                <!--  2: Футер с разделительной чертой и кнопками в самом низу  -->
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <!--  0. ПУТЬ СТРАНИЦЫ (BREADCRUMBS)  -->
             <StackPanel
                 x:Name="CalculatePanel1"
                 Grid.Row="0"
@@ -54,7 +48,6 @@
 
             </StackPanel>
 
-            <!--  1. TABLE  -->
             <ScrollViewer
                 x:Name="CellsScrollViewer"
                 Grid.Row="1"
@@ -74,14 +67,10 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <!--  TABLES  -->
                     <Grid x:Name="DataTableGrid" Grid.Row="0">
 
                         <Grid.RowDefinitions>
-                            <!--  LABELS  -->
                             <RowDefinition Height="30" />
-
-                            <!--  TABLE  -->
                             <RowDefinition Height="35" />
                             <RowDefinition Height="35" />
                             <RowDefinition Height="35" />
@@ -103,7 +92,6 @@
                             <ColumnDefinition Width="270" />
                         </Grid.ColumnDefinitions>
 
-                        <!--  LABEL COMPONENTS  -->
                         <TextBlock
                             Grid.Row="0"
                             Grid.Column="0"
@@ -168,9 +156,6 @@
                             Foreground="{DynamicResource MutedTextBrush}"
                             Text="{DynamicResource Home_Validity}" />
 
-
-
-                        <!--  Cероводород  -->
                         <Border
                             Grid.Row="1"
                             Grid.Column="0"
@@ -191,7 +176,6 @@
                             </Grid>
                         </Border>
 
-                        <!--  Метилмеркаптан  -->
                         <Border
                             Grid.Row="2"
                             Grid.Column="0"
@@ -220,7 +204,6 @@
                             </Grid>
                         </Border>
 
-                        <!--  Этантиол  -->
                         <Border
                             Grid.Row="3"
                             Grid.Column="0"
@@ -249,7 +232,6 @@
                             </Grid>
                         </Border>
 
-                        <!--  Пропантиол  -->
                         <Border
                             Grid.Row="4"
                             Grid.Column="0"
@@ -278,7 +260,6 @@
                             </Grid>
                         </Border>
 
-                        <!--  Изопропантиол  -->
                         <Border
                             Grid.Row="5"
                             Grid.Column="0"
@@ -307,7 +288,6 @@
                             </Grid>
                         </Border>
 
-                        <!--  Бутантиол  -->
                         <Border
                             Grid.Row="6"
                             Grid.Column="0"
@@ -336,7 +316,6 @@
                             </Grid>
                         </Border>
 
-                        <!--  Втор-бутантиол  -->
                         <Border
                             Grid.Row="7"
                             Grid.Column="0"
@@ -365,7 +344,6 @@
                             </Grid>
                         </Border>
 
-                        <!--  Трет-бутантиол  -->
                         <Border
                             Grid.Row="8"
                             Grid.Column="0"
@@ -394,7 +372,6 @@
                             </Grid>
                         </Border>
 
-                        <!--  Изобутантиол  -->
                         <Border
                             Grid.Row="9"
                             Grid.Column="0"
@@ -423,7 +400,6 @@
                             </Grid>
                         </Border>
 
-                        <!--  Карбонилсульфид  -->
                         <Border
                             Grid.Row="10"
                             Grid.Column="0"
@@ -444,7 +420,6 @@
                             </Grid>
                         </Border>
 
-                        <!--  EMPTY DATA CELLS  -->
                         <TextBox
                             Grid.Row="1"
                             Grid.Column="1"
@@ -546,7 +521,6 @@
                             Grid.Column="2"
                             Style="{StaticResource TableCellStyle}" />
 
-
                         <Border
                             Grid.Row="1"
                             Grid.Column="3"
@@ -698,7 +672,6 @@
                             Grid.Column="5"
                             Style="{StaticResource TableCellStyle}" />
 
-                        <!--  TABLE BORDER (в самом низу DataTableGrid)  -->
                         <Border
                             Grid.Row="1"
                             Grid.RowSpan="10"
@@ -715,7 +688,6 @@
 
             </ScrollViewer>
 
-            <!--  2. ФУТЕР С РАЗДЕЛИТЕЛЬНОЙ ЧЕРТОЙ  -->
             <Border
                 Grid.Row="2"
                 BorderBrush="{DynamicResource BorderBrush}"
@@ -723,7 +695,6 @@
 
                 <Grid Margin="55,16,50,18">
 
-                    <!--  РАССЧИТАТЬ  -->
                     <Button
                         x:Name="CalculateButton"
                         HorizontalAlignment="Left"
@@ -734,7 +705,6 @@
                         PreviewMouseDown="ApproveButton_PreviewMouseDown"
                         Style="{StaticResource CalculateButtonStyle}" />
 
-                    <!--  ОЧИСТИТЬ  -->
                     <Button
                         x:Name="ClearButton"
                         HorizontalAlignment="Right"
@@ -745,10 +715,8 @@
                         Style="{StaticResource ClearButtonStyle}" />
                 </Grid>
             </Border>
-
         </Grid>
 
-        <!--  СЛОЙ 2: OVERLAY ДЛЯ УВЕДОМЛЕНИЙ  -->
         <Grid Panel.ZIndex="100" IsHitTestVisible="False">
 
             <Border
@@ -789,7 +757,5 @@
             </Border>
 
         </Grid>
-
     </Grid>
-
 </Page>

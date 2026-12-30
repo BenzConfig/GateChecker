@@ -9,15 +9,11 @@
     <Grid>
 
         <Grid.RowDefinitions>
-            <!--  0: Хлебные крошки (путь страницы)  -->
             <RowDefinition Height="Auto" />
-            <!--  1: Таблица (занимает всё доступное пространство, прижата к верху)  -->
             <RowDefinition Height="*" />
-            <!--  2: Футер с разделительной чертой и кнопками в самом низу  -->
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!--  0. ПУТЬ СТРАНИЦЫ (BREADCRUMBS)  -->
         <StackPanel
             Grid.Row="0"
             Margin="55,30,50,20"
@@ -40,7 +36,6 @@
                 Foreground="{DynamicResource MutedTextBrush}"
                 Text="{DynamicResource Sidebar_Converter}" />
 
-            <!--  Tooltip  -->
             <Grid
                 Margin="8,2,0,0"
                 VerticalAlignment="Center"
@@ -58,7 +53,6 @@
                     IsHitTestVisible="False">
                     <Canvas Width="22" Height="22">
 
-                        <!--  Полупрозрачная подложка  -->
                         <Rectangle
                             Width="21.5"
                             Height="21.5"
@@ -67,7 +61,6 @@
                             RadiusX="5.75"
                             RadiusY="5.75" />
 
-                        <!--  Буква i  -->
                         <Path
                             Data="M 11.25,9.75 L 11.25,15.75 M 9.25,9.75 L 11.25,9.75 M 11.25,5.75 L 11.25,6.75"
                             Stroke="{DynamicResource TextBrush}"
@@ -83,7 +76,6 @@
 
         </StackPanel>
 
-        <!--  1. SCROLLVIEWER ДЛЯ ТАБЛИЦЫ  -->
         <ScrollViewer
             x:Name="CellsScrollViewer"
             Grid.Row="1"
@@ -93,9 +85,6 @@
             PreviewMouseWheel="CellsScrollViewer_PreviewMouseWheel"
             VerticalScrollBarVisibility="Auto">
 
-            <!--  CONVERTER TABLE  -->
-
-            <!--  CONVERTER TABLE  -->
             <Border
                 HorizontalAlignment="Left"
                 BorderBrush="{DynamicResource BorderBrush}"
@@ -127,7 +116,6 @@
                         <RowDefinition Height="40" />
                     </Grid.RowDefinitions>
 
-                    <!--  TABLE HEADER  -->
                     <Border
                         Grid.Row="0"
                         Grid.Column="0"
@@ -192,7 +180,6 @@
                             Text="{DynamicResource Sulfur_mgm3}" />
                     </Border>
 
-                    <!--  1. HYDROGEN SULFIDE  -->
                     <Border
                         Grid.Row="1"
                         Grid.Column="0"
@@ -243,7 +230,6 @@
                         <TextBlock x:Name="H2SResult" Style="{StaticResource ConverterCellText}" />
                     </Border>
 
-                    <!--  2. METHANETHIOL  -->
                     <Border
                         Grid.Row="2"
                         Grid.Column="0"
@@ -291,7 +277,6 @@
                         <TextBlock x:Name="CH3SHResult" Style="{StaticResource ConverterCellText}" />
                     </Border>
 
-                    <!--  3. ETHANETHIOL  -->
                     <Border
                         Grid.Row="3"
                         Grid.Column="0"
@@ -339,7 +324,6 @@
                         <TextBlock x:Name="C2H5SHResult" Style="{StaticResource ConverterCellText}" />
                     </Border>
 
-                    <!--  4. 1-PROPANETHIOL  -->
                     <Border
                         Grid.Row="4"
                         Grid.Column="0"
@@ -366,7 +350,6 @@
                         <TextBlock Style="{StaticResource ConverterCellText}" Text="3,17" />
                     </Border>
 
-                    <!--  Окончание 4. 1-PROPANETHIOL  -->
                     <Border
                         Grid.Row="4"
                         Grid.Column="3"
@@ -388,7 +371,6 @@
                         <TextBlock x:Name="C3H7SHResult" Style="{StaticResource ConverterCellText}" />
                     </Border>
 
-                    <!--  5. 2-PROPANETHIOL  -->
                     <Border
                         Grid.Row="5"
                         Grid.Column="0"
@@ -436,7 +418,6 @@
                         <TextBlock x:Name="IC3H7SHResult" Style="{StaticResource ConverterCellText}" />
                     </Border>
 
-                    <!--  6. 1-BUTANETHIOL  -->
                     <Border
                         Grid.Row="6"
                         Grid.Column="0"
@@ -484,7 +465,6 @@
                         <TextBlock x:Name="C4H9SHResult" Style="{StaticResource ConverterCellText}" />
                     </Border>
 
-                    <!--  7. 2-METHYL-2-PROPANETHIOL  -->
                     <Border
                         Grid.Row="7"
                         Grid.Column="0"
@@ -532,7 +512,6 @@
                         <TextBlock x:Name="TertC4H9SHResult" Style="{StaticResource ConverterCellText}" />
                     </Border>
 
-                    <!--  8. 2-METHYL-1-PROPANETHIOL  -->
                     <Border
                         Grid.Row="8"
                         Grid.Column="0"
@@ -580,7 +559,6 @@
                         <TextBlock x:Name="IC4H9SHResult" Style="{StaticResource ConverterCellText}" />
                     </Border>
 
-                    <!--  9. 2-BUTANETHIOL  -->
                     <Border
                         Grid.Row="9"
                         Grid.Column="0"
@@ -628,7 +606,6 @@
                         <TextBlock x:Name="SecC4H9SHResult" Style="{StaticResource ConverterCellText}" />
                     </Border>
 
-                    <!--  10. CARBONYL SULFIDE  -->
                     <Border
                         Grid.Row="10"
                         Grid.Column="0"
@@ -676,7 +653,6 @@
                         <TextBlock x:Name="COSResult" Style="{StaticResource ConverterCellText}" />
                     </Border>
 
-                    <!--  11. TOTAL MERCAPTAN SULFUR  -->
                     <Border
                         Grid.Row="11"
                         Grid.Column="0"
@@ -725,14 +701,12 @@
                             Style="{StaticResource ConverterCellText}" />
                     </Border>
 
-
                 </Grid>
 
             </Border>
 
         </ScrollViewer>
 
-        <!--  2. ФУТЕР С РАЗДЕЛИТЕЛЬНОЙ ЧЕРТОЙ  -->
         <Border
             Grid.Row="2"
             BorderBrush="{DynamicResource BorderBrush}"
@@ -740,7 +714,6 @@
 
             <Grid Margin="55,16,50,18">
 
-                <!--  РАССЧИТАТЬ  -->
                 <Button
                     x:Name="CalculateButton"
                     HorizontalAlignment="Left"
@@ -751,7 +724,6 @@
                     PreviewMouseDown="ApproveButton_PreviewMouseDown"
                     Style="{StaticResource CalculateButtonStyle}" />
 
-                <!--  ОЧИСТИТЬ  -->
                 <Button
                     x:Name="ClearButton"
                     HorizontalAlignment="Right"
@@ -762,6 +734,7 @@
                     Style="{StaticResource ClearButtonStyle}" />
 
             </Grid>
+
         </Border>
 
     </Grid>

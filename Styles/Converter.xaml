@@ -1,6 +1,5 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!--  TABLE CELL BORDER  -->
     <Style x:Key="ConverterCellBorder" TargetType="Border">
 
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
@@ -9,7 +8,6 @@
 
     </Style>
 
-    <!--  TABLE HEADER CELL BORDER  -->
     <Style
         x:Key="ConverterHeaderBorder"
         BasedOn="{StaticResource ConverterCellBorder}"
@@ -19,7 +17,6 @@
 
     </Style>
 
-    <!--  TABLE CELL TEXT  -->
     <Style x:Key="ConverterCellText" TargetType="TextBlock">
 
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
@@ -32,7 +29,6 @@
 
     </Style>
 
-    <!--  TABLE HEADER TEXT  -->
     <Style
         x:Key="ConverterHeaderText"
         BasedOn="{StaticResource ConverterCellText}"
@@ -42,7 +38,6 @@
 
     </Style>
 
-    <!--  CONVERTER TABLE INPUT  -->
     <Style
         x:Key="ConverterInputStyle"
         BasedOn="{StaticResource TableInput}"

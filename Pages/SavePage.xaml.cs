@@ -35,12 +35,10 @@ public partial class SavePage : Page
         _notificationTimer.Tick += (_, _) => HideNotifications();
     }
 
-
     private void SaveButton_Click(object sender, RoutedEventArgs e)
     {
         bool isEnglish = LanguageManager.CurrentLanguage == "English";
 
-        // Проверяем, был ли выполнен расчет
         var rows = CalculationState.Components;
         if (rows.Count == 0 || !rows.Any(r => r.HasValue))
         {
@@ -74,6 +72,7 @@ public partial class SavePage : Page
             {
                 ExportToPdf(dialog.FileName, rows, isEnglish);
             }
+
             else
             {
                 ExportToExcel(dialog.FileName, rows, isEnglish);
@@ -84,6 +83,7 @@ public partial class SavePage : Page
 
             ShowNotification(SuccessNotification, SuccessMessage, successText, isWarning: false);
         }
+
         catch (Exception ex)
         {
             MessageBox.Show(
@@ -105,7 +105,6 @@ public partial class SavePage : Page
         using var workbook = new XLWorkbook();
         var ws = workbook.Worksheets.Add("GateChecker");
 
-        // Заголовок отчета
         ws.Cell(1, 1).Value = $"GateChecker — {CalculationState.ActiveMethod}";
         ws.Cell(1, 1).Style.Font.Bold = true;
         ws.Cell(1, 1).Style.Font.FontSize = 13;
@@ -115,7 +114,6 @@ public partial class SavePage : Page
             : "Дата: ") + DateTime.Now.ToString("dd.MM.yyyy HH:mm");
         ws.Cell(2, 1).Style.Font.FontColor = XLColor.Gray;
 
-        // Шапка таблицы (строка 4)
         int headerRow = 4;
         for (int col = 0; col < headers.Length; col++)
         {
@@ -127,7 +125,6 @@ public partial class SavePage : Page
             cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
         }
 
-        // Строки данных
         for (int i = 0; i < rows.Count; i++)
         {
             var r = rows[i];
@@ -159,7 +156,6 @@ public partial class SavePage : Page
                     : XLColor.FromHtml("#C62828");
             }
 
-            // ЗАМЕНИ ЭТОТ ЦИКЛ:
             for (int col = 1; col <= 7; col++)
             {
                 ws.Cell(excelRow, col).Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
@@ -208,16 +204,15 @@ public partial class SavePage : Page
                 {
                     table.ColumnsDefinition(columns =>
                     {
-                        columns.RelativeColumn(2.2f); // Компонент
-                        columns.RelativeColumn(1.1f); // Формула
-                        columns.RelativeColumn(1.5f); // Паспорт анализа
-                        columns.RelativeColumn(1.3f); // Минимум
-                        columns.RelativeColumn(1.3f); // Максимум
-                        columns.RelativeColumn(1.5f); // Паспорт образца
-                        columns.RelativeColumn(1.3f); // Валидность
+                        columns.RelativeColumn(2.2f);
+                        columns.RelativeColumn(1.1f);
+                        columns.RelativeColumn(1.5f);
+                        columns.RelativeColumn(1.3f);
+                        columns.RelativeColumn(1.3f);
+                        columns.RelativeColumn(1.5f);
+                        columns.RelativeColumn(1.3f);
                     });
 
-                    // Шапка
                     table.Header(header =>
                     {
                         foreach (var h in headers)
@@ -231,7 +226,6 @@ public partial class SavePage : Page
                         }
                     });
 
-                    // Строки
                     foreach (var r in rows)
                     {
                         AddPdfCell(table, r.Name, alignCenter: false);
@@ -281,14 +275,15 @@ public partial class SavePage : Page
         return isEnglish
         ? [
         "Component",
-"Formula",
-$"Analysis passport ({unit})",
-"Minimum",
-"Maximum",
-$"Sample passport ({unit})",
-"Validity"
+        "Formula",
+        $"Analysis passport ({unit})",
+        "Minimum",
+        "Maximum",
+        $"Sample passport ({unit})",
+        "Validity"
         ]
-        : [
+        :
+        [
         "Компонент",
         "Формула",
         $"Паспорт анализа ({unit})",

@@ -7,19 +7,15 @@
     PreviewKeyDown="Window_KeyDown">
 
     <Grid>
-
-        <!--  СЛОЙ 1: ОСНОВНОЙ КОНТЕНТ СТРАНИЦЫ  -->
         <Grid>
+
             <Grid.RowDefinitions>
-                <!--  0: Хлебные крошки (путь страницы)  -->
+
                 <RowDefinition Height="Auto" />
-                <!--  1: Таблица (занимает всё доступное пространство, прижата к верху)  -->
                 <RowDefinition Height="*" />
-                <!--  2: Футер с разделительной чертой и кнопками в самом низу  -->
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <!--  0. ПУТЬ СТРАНИЦЫ (BREADCRUMBS)  -->
             <StackPanel
                 x:Name="CalculatePanel1"
                 Grid.Row="0"
@@ -54,7 +50,6 @@
 
             </StackPanel>
 
-            <!--  1. TABLE  -->
             <ScrollViewer
                 x:Name="CellsScrollViewer"
                 Grid.Row="1"
@@ -75,7 +70,6 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <!--  TABLE  -->
                     <Grid x:Name="DataTableGrid" Grid.Row="0">
 
                         <Grid.RowDefinitions>
@@ -108,7 +102,6 @@
                             <ColumnDefinition Width="270" />
                         </Grid.ColumnDefinitions>
 
-                        <!--  LABEL COMPONENTS  -->
                         <TextBlock
                             Grid.Row="0"
                             Grid.Column="0"
@@ -117,7 +110,6 @@
                             Foreground="{DynamicResource MutedTextBrush}"
                             Text="{DynamicResource Home_Components}" />
 
-                        <!--  Паспорт анализа  -->
                         <Grid Grid.Row="0" Grid.Column="1">
 
                             <Grid.ColumnDefinitions>
@@ -146,21 +138,21 @@
                             </StackPanel>
 
                         </Grid>
-                        <!--  Минимум  -->
+
                         <TextBlock
                             Grid.Row="0"
                             Grid.Column="2"
                             FontSize="14"
                             Foreground="{DynamicResource MutedTextBrush}"
                             Text="{DynamicResource Home_Minimum}" />
-                        <!--  Максимум  -->
+
                         <TextBlock
                             Grid.Row="0"
                             Grid.Column="3"
                             FontSize="14"
                             Foreground="{DynamicResource MutedTextBrush}"
                             Text="{DynamicResource Home_Maximum}" />
-                        <!--  Паспорт образца  -->
+
                         <Grid Grid.Row="0" Grid.Column="4">
 
                             <Grid.ColumnDefinitions>
@@ -187,7 +179,7 @@
                             </StackPanel>
 
                         </Grid>
-                        <!--  Валидность  -->
+
                         <TextBlock
                             Grid.Row="0"
                             Grid.Column="5"
@@ -195,8 +187,6 @@
                             Foreground="{DynamicResource MutedTextBrush}"
                             Text="{DynamicResource Home_Validity}" />
 
-
-                        <!--  КОМОПНЕНТЫ  -->
                         <Border
                             Grid.Row="1"
                             Grid.Column="0"
@@ -523,7 +513,6 @@
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
 
-                                    <!--  Tooltip  -->
                                     <Grid
                                         Margin="0,0,8,0"
                                         VerticalAlignment="Center"
@@ -540,7 +529,7 @@
                                             Height="16"
                                             IsHitTestVisible="False">
                                             <Canvas Width="22" Height="22">
-                                                <!--  Полупрозрачная подложка  -->
+
                                                 <Rectangle
                                                     Width="21.5"
                                                     Height="21.5"
@@ -549,7 +538,6 @@
                                                     RadiusX="5.75"
                                                     RadiusY="5.75" />
 
-                                                <!--  Буква i  -->
                                                 <Path
                                                     Data="M 11.25,9.75 L 11.25,15.75 M 9.25,9.75 L 11.25,9.75 M 11.25,5.75 L 11.25,6.75"
                                                     Stroke="{DynamicResource TextBrush}"
@@ -562,7 +550,6 @@
 
                                     </Grid>
 
-
                                     <TextBlock
                                         VerticalAlignment="Center"
                                         Style="{StaticResource SecondaryTable}"
@@ -573,8 +560,6 @@
 
                         </Border>
 
-
-                        <!--  ПАСПОРТ АНАЛИЗА  -->
                         <TextBox
                             x:Name="PassportInput1"
                             Grid.Row="1"
@@ -646,8 +631,6 @@
                             Grid.Column="1"
                             Style="{StaticResource TableInput}" />
 
-
-                        <!--  MINIMUM  -->
                         <Border
                             Grid.Row="1"
                             Grid.Column="2"
@@ -705,7 +688,6 @@
                             Grid.Column="2"
                             Style="{StaticResource TableCellStyle}" />
 
-                        <!--  MAXIMUM  -->
                         <Border
                             Grid.Row="1"
                             Grid.Column="3"
@@ -763,8 +745,6 @@
                             Grid.Column="3"
                             Style="{StaticResource TableCellStyle}" />
 
-
-                        <!--  ПАСПОРТ ОБРАЗЦА  -->
                         <TextBox
                             x:Name="SampleInput1"
                             Grid.Row="1"
@@ -837,7 +817,6 @@
                             Style="{StaticResource TableInput}" />
 
 
-                        <!--  ВАЛИДНОСТЬ  -->
                         <Border
                             Grid.Row="1"
                             Grid.Column="5"
@@ -895,7 +874,6 @@
                             Grid.Column="5"
                             Style="{StaticResource TableCellStyle}" />
 
-                        <!--  TABLE BORDER (в самом низу DataTableGrid)  -->
                         <Border
                             Grid.Row="1"
                             Grid.RowSpan="14"
@@ -912,7 +890,6 @@
 
             </ScrollViewer>
 
-            <!--  2. ФУТЕР С РАЗДЕЛИТЕЛЬНОЙ ЧЕРТОЙ  -->
             <Border
                 Grid.Row="2"
                 BorderBrush="{DynamicResource BorderBrush}"
@@ -920,7 +897,6 @@
 
                 <Grid Margin="55,16,50,18">
 
-                    <!--  РАССЧИТАТЬ  -->
                     <Button
                         x:Name="CalculateButton"
                         HorizontalAlignment="Left"
@@ -931,7 +907,6 @@
                         PreviewMouseDown="ApproveButton_PreviewMouseDown"
                         Style="{StaticResource CalculateButtonStyle}" />
 
-                    <!--  ОЧИСТИТЬ  -->
                     <Button
                         x:Name="ClearButton"
                         HorizontalAlignment="Right"
@@ -941,11 +916,11 @@
                         Content="{DynamicResource Converter_Clear}"
                         Style="{StaticResource ClearButtonStyle}" />
                 </Grid>
+
             </Border>
 
         </Grid>
 
-        <!--  СЛОЙ 2: OVERLAY ДЛЯ УВЕДОМЛЕНИЙ  -->
         <Grid Panel.ZIndex="100" IsHitTestVisible="False">
 
             <StackPanel
@@ -954,7 +929,6 @@
                 VerticalAlignment="Bottom"
                 IsHitTestVisible="True">
 
-                <!--  WARNING: COMPONENT SUM  -->
                 <Border
                     x:Name="WarningNotification"
                     Width="360"
@@ -968,7 +942,6 @@
 
                     <StackPanel>
 
-                        <!--  Первая строка: иконка + сообщение  -->
                         <StackPanel Orientation="Horizontal">
 
                             <TextBlock
@@ -990,7 +963,6 @@
 
                         </StackPanel>
 
-                        <!--  Вторая строка: фактическая сумма  -->
                         <TextBlock
                             x:Name="WarningSumMessage"
                             Margin="22,0,0,0"
@@ -1005,7 +977,6 @@
 
                 </Border>
 
-                <!--  ERROR: GOST COMPLIANCE  -->
                 <Border
                     x:Name="GostWarningNotification"
                     Width="360"

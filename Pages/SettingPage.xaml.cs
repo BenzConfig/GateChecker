@@ -41,13 +41,15 @@ public partial class SettingsPage : Page
             LanguageManager.SetLanguage(selectedLanguage, animate: false);
             ThemeManager.SetTheme(selectedTheme, _lastThemeClickOrigin);
         }
+
         else if (themeChanged)
         {
             ThemeManager.SetTheme(selectedTheme, _lastThemeClickOrigin);
         }
+
         else if (languageChanged)
         {
-            LanguageManager.SetLanguage(selectedLanguage, animate: true);
+            LanguageManager.SetLanguage(selectedLanguage, animate: false);
         }
 
         ShowSuccessNotification();
@@ -165,5 +167,4 @@ public partial class SettingsPage : Page
             0,
             0);
     }
-
 }

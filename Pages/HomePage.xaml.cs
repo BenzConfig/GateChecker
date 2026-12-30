@@ -15,7 +15,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using GateChecker.Infrastructure;
 
-// Пространства имен встроенного Windows OCR
+// Windows OCR
 using Windows.Graphics.Imaging;
 using Windows.Media.Ocr;
 using Windows.Storage.Streams;
@@ -50,7 +50,6 @@ namespace GateChecker.Pages
                 }
             }
 
-            // 1. Хоткей расчёта на Enter
             if (e.Key == Key.Enter)
             {
                 if (Keyboard.FocusedElement == ClearButton)
@@ -61,7 +60,6 @@ namespace GateChecker.Pages
                 return;
             }
 
-            // 2. Навигация стрелками (работает, только если фокус в одном из TextBox таблицы)
             if (Keyboard.FocusedElement is not TextBox currentBox)
                 return;
 
@@ -71,7 +69,7 @@ namespace GateChecker.Pages
             if (!isAnalysisCol)
             {
                 rowIndex = Array.IndexOf(_sampleInputs, currentBox);
-                if (rowIndex == -1) return; // Фокус в каком-то постороннем TextBox
+                if (rowIndex == -1) return;
             }
 
             TextBox? targetBox = null;
@@ -89,13 +87,11 @@ namespace GateChecker.Pages
                     break;
 
                 case Key.Right:
-                    // Переходим в правый столбец, только если курсор в самом конце текста (или выделен весь текст)
                     if (isAnalysisCol && (currentBox.CaretIndex == currentBox.Text.Length || currentBox.SelectionLength == currentBox.Text.Length))
                         targetBox = _sampleInputs[rowIndex];
                     break;
 
                 case Key.Left:
-                    // Переходим в левый столбец, только если курсор в самом начале текста (или выделен весь текст)
                     if (!isAnalysisCol && (currentBox.CaretIndex == 0 || currentBox.SelectionLength == currentBox.Text.Length))
                         targetBox = _analysisInputs[rowIndex];
                     break;
@@ -105,7 +101,7 @@ namespace GateChecker.Pages
             {
                 e.Handled = true;
                 targetBox.Focus();
-                targetBox.SelectAll(); // Удобно: при переходе сразу выделяет старое значение для быстрой перезаписи
+                targetBox.SelectAll();
             }
         }
 
@@ -341,7 +337,6 @@ namespace GateChecker.Pages
                     _maximumCells[i]!.Child = _maximumValues[i];
                 }
 
-                // КОЛОНКА 5: ВАЛИДНОСТЬ
                 _validityCells[i] = FindCell(row, 5);
                 if (_validityCells[i] != null)
                 {
@@ -441,7 +436,6 @@ namespace GateChecker.Pages
             var invalidComponents = new List<string>();
             var allRows = new List<ComponentConcentration>();
 
-            // Порядок формул строго соответствует строкам 1..14 в HomePage.xaml
             string[] rowFormulas =
             [
                 "CH₄", "C₂H₆", "C₃H₈", "C₄H₁₀", "C₄H₁₀", "C₅H₁₂", "C₅H₁₂",
@@ -457,7 +451,6 @@ namespace GateChecker.Pages
                 string text = input.Text.Trim();
                 string displayName = GetComponentDisplayName(i);
 
-                // Читаем значение паспорта образца (если введено)
                 decimal? sampleVal = null;
                 string sampleRaw = _sampleInputs[i]?.Text.Trim() ?? string.Empty;
                 if (!string.IsNullOrEmpty(sampleRaw) && TryParseConcentration(sampleRaw, out decimal parsedSample))
@@ -761,7 +754,6 @@ namespace GateChecker.Pages
 
         private void FadeInNotification(Border notification)
         {
-            // Останавливаем предыдущую анимацию
             notification.BeginAnimation(
                 UIElement.OpacityProperty,
                 null);
@@ -888,7 +880,6 @@ namespace GateChecker.Pages
             if (revealLayer.Background is not RadialGradientBrush brush)
                 return;
 
-            // Размораживаем кисть через клонирование при первом наведении на конкретную кнопку
             if (brush.IsFrozen)
             {
                 brush = brush.Clone();
@@ -937,13 +928,9 @@ namespace GateChecker.Pages
 
             foreach (var input in inputs)
             {
-                // Если на этой странице тоже используется подсветка ошибок, раскомментируй строку ниже:
-                // ClearErrorState(input);
                 input.Text = string.Empty;
             }
         }
 
-
     }
-
 }

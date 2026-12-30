@@ -3,7 +3,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:svg="http://sharpvectors.codeplex.com/svgc/">
 
-    <!--  SIDEBAR BUTTON  -->
     <Style x:Key="MenuButtonStyle" TargetType="Button">
 
         <Setter Property="Height" Value="30" />
@@ -20,8 +19,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Grid>
 
+                    <Grid>
                         <!--  ОСНОВНОЙ ФОН КНОПКИ  -->
                         <Border
                             x:Name="ButtonBorder"
@@ -46,10 +45,10 @@
                             VerticalAlignment="Center"
                             Source="/Assets/Images/active.svg"
                             Visibility="Collapsed" />
-
                     </Grid>
 
                     <ControlTemplate.Triggers>
+
                         <!--  HOVER  -->
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource MenuButtonHoverBrush}" />
@@ -68,12 +67,12 @@
                         </Trigger>
 
                     </ControlTemplate.Triggers>
+
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <!--  CALCULATE BUTTON  -->
     <Style x:Key="CalculateButtonStyle" TargetType="Button">
         <Setter Property="Height" Value="34" />
         <Setter Property="MinWidth" Value="135" />
@@ -117,7 +116,6 @@
         </Setter>
     </Style>
 
-    <!--  CLEAR BUTTON  -->
     <Style x:Key="ClearButtonStyle" TargetType="Button">
 
         <Setter Property="Height" Value="34" />
@@ -164,7 +162,6 @@
         </Setter>
     </Style>
 
-    <!--  IMPORT BUTTON  -->
     <Style x:Key="ImportButton" TargetType="Button">
 
         <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -207,7 +204,6 @@
         </Setter>
     </Style>
 
-    <!--  LARGE CONTENT BUTTON  -->
     <Style x:Key="LargeButtonStyle" TargetType="Button">
 
         <Setter Property="Height" Value="60" />
@@ -252,7 +248,6 @@
 
     </Style>
 
-    <!--  METHOD BUTTON  -->
     <Style x:Key="InSideButton" TargetType="RadioButton">
 
         <Setter Property="Height" Value="60" />
@@ -263,7 +258,6 @@
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontFamily" Value="{StaticResource ManropeFont}" />
         <Setter Property="FontWeight" Value="Regular" />
-        <Setter Property="Cursor" Value="Hand" />
 
         <Setter Property="Template">
             <Setter.Value>
@@ -305,7 +299,6 @@
         </Setter>
     </Style>
 
-    <!--  REVEAL STYLE IN ABOUT  -->
     <Style x:Key="AboutWebWithReveal" TargetType="Button">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
@@ -320,7 +313,6 @@
         </Setter>
     </Style>
 
-    <!--  APPROVE BUTTON STYLE  -->
     <Style x:Key="ApproveButtonStyle" TargetType="Button">
         <Setter Property="MinWidth" Value="120" />
         <Setter Property="Height" Value="44" />
@@ -521,7 +513,6 @@
         </Setter>
     </Style>
 
-    <!--  IMPORT BUTTON STYLE (С поддержкой анимаций и отображения текста)  -->
     <Style x:Key="ImportButtonStyle" TargetType="Button">
         <Setter Property="Width" Value="100" />
         <Setter Property="Height" Value="30" />
@@ -688,7 +679,6 @@
         </Setter>
     </Style>
 
-    <!--  ABOUT WEB BUTTON  -->
     <Style x:Key="AboutWeb" TargetType="Button">
 
         <Setter Property="Background" Value="Transparent" />

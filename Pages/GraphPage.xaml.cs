@@ -15,6 +15,44 @@ namespace GateChecker.Pages;
 
 public partial class GraphPage : Page
 {
+    private static readonly string[] ComponentDisplayOrder =
+    [
+        "C₆H₁₄",
+        "C₃H₈",
+        "i-C₄H₁₀",
+        "n-C₄H₁₀",
+        "i-C₅H₁₂",
+        "n-C₅H₁₂",
+        "CO₂",
+        "C₂H₆",
+        "O₂",
+        "N₂",
+        "CH₄",
+        "He",
+        "H₂"
+     ];
+
+    private static int GetComponentOrderIndex(string formula)
+    {
+        string normalized = formula switch
+        {
+            "C₆+" or "C6+" or "C₆H₁₄+" or "C6H14" or "C6H14+" => "C₆H₁₄",
+            "C₄H₁₀" or "C4H10" => "n-C₄H₁₀",
+            "C₅H₁₂" or "C5H12" => "n-C₅H₁₂",
+            "C₃H₈" or "C3H8" => "C₃H₈",
+            "CO₂" or "CO2" => "CO₂",
+            "C₂H₆" or "C2H6" => "C₂H₆",
+            "O₂" or "O2" => "O₂",
+            "N₂" or "N2" => "N₂",
+            "CH₄" or "CH4" => "CH₄",
+            "H₂" or "H2" => "H₂",
+            _ => formula
+        };
+
+        int index = Array.IndexOf(ComponentDisplayOrder, normalized);
+        return index >= 0 ? index : ComponentDisplayOrder.Length;
+    }
+
     private const double MinZoom = 1.0;
     private const double MaxZoom = 8.0;
     private const double WheelZoomStep = 1.18;
@@ -46,7 +84,6 @@ public partial class GraphPage : Page
     private Path? _maxTolerancePath;
     private readonly List<Path> _validPaths = [];
     private readonly List<Path> _invalidPaths = [];
-    private double _currentZoom = 1.0;
     private readonly int _totalSlots = CalculationState.IsSulfurActive ? 10 : 14;
 
     internal static class GraphSidebarState
@@ -64,13 +101,11 @@ public partial class GraphPage : Page
         Loaded += GraphPage_Loaded;
         GraphViewport.SizeChanged += (_, _) => UpdateLabelsTransform(_zoomX, _zoomY);
 
-        // Восстанавливаем фильтры линий
         _chromatogramDimmed = GraphSidebarState.ChromatogramDimmed;
         _tolerancesDimmed = GraphSidebarState.TolerancesDimmed;
         _validDimmed = GraphSidebarState.ValidDimmed;
         _invalidDimmed = GraphSidebarState.InvalidDimmed;
 
-        // Восстанавливаем состояние правого сайдбара
         _rightSidebarLocked = GraphSidebarState.IsExpanded;
         ApplyRightSidebarState(_rightSidebarLocked, animate: false);
     }
@@ -290,7 +325,8 @@ public partial class GraphPage : Page
 
         var components = CalculationState.Components
             .Where(component => component.HasValue)
-            .OrderBy(component => component.Index)
+            .OrderBy(component => GetComponentOrderIndex(component.Formula))
+            .ThenBy(component => component.Index)
             .ToList();
 
         if (components.Count == 0)
@@ -318,29 +354,62 @@ public partial class GraphPage : Page
         var minPeaks = new List<(double CenterX, double Height)>();
         var maxPeaks = new List<(double CenterX, double Height)>();
 
-        foreach (var component in components)
+        int totalSlots = components.Count;
+
+        for (int i = 0; i < components.Count; i++)
         {
-            double centerX = GetPeakPosition(component.Index, _totalSlots);
+            var component = components[i];
+            double centerX = GetPeakPosition(i, totalSlots);
 
             mainPeaks.Add((centerX, CalculatePeakHeight(component.Formula, component.Value, maximumOther)));
             minPeaks.Add((centerX, CalculatePeakHeight(component.Formula, component.Minimum, maximumOther)));
             maxPeaks.Add((centerX, CalculatePeakHeight(component.Formula, component.Maximum, maximumOther)));
         }
 
-        // 1. Допуски (мин / макс) — рисуем на заднем плане
         DrawTolerances(minPeaks, maxPeaks);
-
-        // 2. Основной график (паспорт анализа)
         DrawChromatogram(mainPeaks);
-
-        // 3. Валидные и невалидные пики образца
         DrawSampleValidationPeaks(components, maximumOther);
 
-        // 4. Подписи компонентов
-        foreach (var component in components)
+        for (int i = 0; i < components.Count; i++)
         {
-            double centerX = GetPeakPosition(component.Index, _totalSlots);
-            DrawComponentLabel(component, centerX);
+            double centerX = GetPeakPosition(i, totalSlots);
+            DrawComponentLabel(components[i], centerX);
+        }
+    }
+
+    private void DrawSampleValidationPeaks(List<ComponentConcentration> components, decimal maximumOther)
+    {
+        int totalSlots = components.Count;
+
+        for (int i = 0; i < components.Count; i++)
+        {
+            var component = components[i];
+            if (!component.SampleValue.HasValue || !component.IsValid.HasValue)
+                continue;
+
+            double height = CalculatePeakHeight(component.Formula, component.SampleValue, maximumOther);
+            if (height <= 0)
+                continue;
+
+            double centerX = GetPeakPosition(i, totalSlots);
+            bool isValid = component.IsValid.Value;
+
+            var peakPath = new Path
+            {
+                Data = BuildIsolatedPeakGeometry(centerX, height),
+                StrokeThickness = 1,
+                StrokeStartLineCap = PenLineCap.Round,
+                StrokeEndLineCap = PenLineCap.Round,
+                Opacity = (isValid ? _validDimmed : _invalidDimmed) ? ReducedOpacity : FullOpacity
+            };
+
+            peakPath.SetResourceReference(Shape.StrokeProperty, isValid ? "GreenBrush" : "RedBrush");
+            GraphCanvas.Children.Add(peakPath);
+
+            if (isValid)
+                _validPaths.Add(peakPath);
+            else
+                _invalidPaths.Add(peakPath);
         }
     }
 
@@ -437,39 +506,6 @@ public partial class GraphPage : Page
         return geometry;
     }
 
-    private void DrawSampleValidationPeaks(List<ComponentConcentration> components, decimal maximumOther)
-    {
-        foreach (var component in components)
-        {
-            if (!component.SampleValue.HasValue || !component.IsValid.HasValue)
-                continue;
-
-            double height = CalculatePeakHeight(component.Formula, component.SampleValue, maximumOther);
-            if (height <= 0)
-                continue;
-
-            double centerX = GetPeakPosition(component.Index, _totalSlots);
-            bool isValid = component.IsValid.Value;
-
-            var peakPath = new Path
-            {
-                Data = BuildIsolatedPeakGeometry(centerX, height),
-                StrokeThickness = 1,
-                StrokeStartLineCap = PenLineCap.Round,
-                StrokeEndLineCap = PenLineCap.Round,
-                Opacity = (isValid ? _validDimmed : _invalidDimmed) ? ReducedOpacity : FullOpacity
-            };
-
-            peakPath.SetResourceReference(Shape.StrokeProperty, isValid ? "GreenBrush" : "RedBrush");
-            GraphCanvas.Children.Add(peakPath);
-
-            if (isValid)
-                _validPaths.Add(peakPath);
-            else
-                _invalidPaths.Add(peakPath);
-        }
-    }
-
     private void GraphViewport_KeyDown(object sender, KeyEventArgs e)
     {
         Point center = new Point(GraphViewport.ActualWidth / 2.0, GraphViewport.ActualHeight / 2.0);
@@ -492,13 +528,11 @@ public partial class GraphPage : Page
 
 
             case Key.Right:
-                // Расширяем график по горизонтали
                 ApplyZoom(_zoomX * WheelZoomStep, _zoomY, center, animate: false);
                 e.Handled = true;
                 break;
 
             case Key.Left:
-                // Сужаем график по горизонтали
                 ApplyZoom(_zoomX / WheelZoomStep, _zoomY, center, animate: false);
                 e.Handled = true;
                 break;
@@ -676,22 +710,6 @@ public partial class GraphPage : Page
 
         double minX = zoomX <= 1.0 ? 0 : width * (1.0 - zoomX);
         double minY = zoomY <= 1.0 ? 0 : height * (1.0 - zoomY);
-
-        return new Point(
-            Math.Clamp(x, minX, 0),
-            Math.Clamp(y, minY, 0));
-    }
-
-    private Point ClampTranslation(double x, double y, double zoom)
-    {
-        double width = GraphViewport.ActualWidth;
-        double height = GraphViewport.ActualHeight;
-
-        if (width <= 0 || height <= 0 || zoom <= 1.0)
-            return new Point(0, 0);
-
-        double minX = width * (1.0 - zoom);
-        double minY = height * (1.0 - zoom);
 
         return new Point(
             Math.Clamp(x, minX, 0),
@@ -940,5 +958,4 @@ public partial class GraphPage : Page
             RightSidebarToggleText.Visibility = visibility;
         }
     }
-
 }

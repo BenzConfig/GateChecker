@@ -65,13 +65,11 @@ namespace GateChecker.Pages
                 row.PpmInput.TextChanged += (_, _) => OnCellEdited(row, isMolEdited: false);
             }
 
-            // Восстанавливаем сохранённые значения при возврате на страницу
             RestoreState();
         }
 
         private void Page_PreviewKeyDown(object sender, KeyEventArgs e)
         {
-            // 1. Хоткей расчёта на Enter
             if (e.Key == Key.Enter)
             {
                 if (Keyboard.FocusedElement == ClearButton)
@@ -82,7 +80,6 @@ namespace GateChecker.Pages
                 return;
             }
 
-            // 2. Навигация стрелками
             if (Keyboard.FocusedElement is not TextBox currentBox)
                 return;
 
@@ -150,7 +147,6 @@ namespace GateChecker.Pages
                     string molRaw = row.MolInput.Text.Trim();
                     string ppmRaw = row.PpmInput.Text.Trim();
 
-                    // 1. Оба поля пустые
                     if (string.IsNullOrEmpty(molRaw) && string.IsNullOrEmpty(ppmRaw))
                     {
                         ClearErrorState(row.MolInput);
@@ -159,7 +155,6 @@ namespace GateChecker.Pages
                         continue;
                     }
 
-                    // 2. Считаем от молярной доли (%)
                     if (!string.IsNullOrEmpty(molRaw))
                     {
                         if (!TryParsePositiveDecimal(molRaw, out decimal mol))
@@ -181,7 +176,6 @@ namespace GateChecker.Pages
                         row.Result.Text = mgM3.ToString("0.#####", CultureInfo.CurrentCulture);
                     }
 
-                    // 3. Считаем от ppm
                     else
                     {
                         if (!TryParsePositiveDecimal(ppmRaw, out decimal ppm))
@@ -332,7 +326,6 @@ namespace GateChecker.Pages
             if (revealLayer.Background is not RadialGradientBrush brush)
                 return;
 
-            // Размораживаем кисть через клонирование при первом наведении на конкретную кнопку
             if (brush.IsFrozen)
             {
                 brush = brush.Clone();
@@ -372,17 +365,15 @@ namespace GateChecker.Pages
                 return;
 
             string clipboardText = Clipboard.GetText();
-            // Разбиваем строки из Excel по переносу строки
+
             string[] lines = clipboardText.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None);
 
-            // Если в конце скопированного диапазона Excel добавил пустую строку — отбрасываем её
             int count = lines.Length;
             if (count > 0 && string.IsNullOrEmpty(lines[count - 1]))
                 count--;
 
             for (int i = 0; i < count && (startIndex + i) < targetColumn.Length; i++)
             {
-                // Если скопировали сразу 2 столбца (через табуляцию) — берём первый столбец
                 string cellValue = lines[i].Split('\t')[0].Trim();
                 targetColumn[startIndex + i].Text = cellValue;
             }

@@ -62,7 +62,6 @@
     <sys:String x:Key="Method_SelectedSuccess">{0} has been successfully selected</sys:String>
     <sys:String x:Key="Method_SaveError">Failed to save settings</sys:String>
 
-
     <!--  GRAPH PAGE  -->
     <sys:String x:Key="Graph_Tolerances">Tolerances</sys:String>
     <sys:String x:Key="Graph_Valid">Valid</sys:String>
@@ -71,7 +70,6 @@
     <sys:String x:Key="Graph_Unit_Mol">Mol%</sys:String>
     <sys:String x:Key="Graph_Unit_Sulfur">mg/m³</sys:String>
     <sys:String x:Key="Graph_ResetHint">Esc — reset</sys:String>
-
 
     <!--  SAVE PAGE  -->
     <sys:String x:Key="Save_Export">Export</sys:String>

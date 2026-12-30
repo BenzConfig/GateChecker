@@ -6,7 +6,6 @@
 
     <Grid>
 
-        <!--  СЛОЙ 1: ОСНОВНОЙ КОНТЕНТ  -->
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
 
             <Grid
@@ -21,7 +20,6 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!--  HEADER  -->
                 <StackPanel Grid.Row="0" Margin="0,0,0,24">
 
                     <TextBlock
@@ -40,7 +38,6 @@
 
                 </StackPanel>
 
-                <!--  SAVE FORMAT CARD  -->
                 <Border
                     Grid.Row="1"
                     Padding="22"
@@ -91,7 +88,6 @@
 
                 </Border>
 
-                <!--  APPROVE  -->
                 <Button
                     Grid.Row="2"
                     Margin="0,24,0,0"
@@ -105,8 +101,6 @@
 
         </ScrollViewer>
 
-
-        <!--  СЛОЙ 2: OVERLAY ДЛЯ УВЕДОМЛЕНИЙ  -->
         <Grid Panel.ZIndex="100" IsHitTestVisible="False">
 
             <StackPanel
@@ -115,7 +109,6 @@
                 VerticalAlignment="Bottom"
                 IsHitTestVisible="True">
 
-                <!--  WARNING: НЕТ ДАННЫХ ДЛЯ СОХРАНЕНЯ  -->
                 <Border
                     x:Name="WarningNotification"
                     MinWidth="260"
@@ -151,7 +144,6 @@
 
                 </Border>
 
-                <!--  SUCCESS: ФАЙЛ СОХРАНЕН  -->
                 <Border
                     x:Name="SuccessNotification"
                     MinWidth="240"
@@ -191,8 +183,8 @@
                 </Border>
 
             </StackPanel>
-        </Grid>
 
+        </Grid>
 
     </Grid>
 

@@ -87,7 +87,6 @@ public partial class MainWindow : Window
         UpdateMaximizeIcon();
     }
 
-    // NAVIGATE TO SELECTED HOME PAGE
     private void NavigateToHomePage()
     {
         if (HomePagePreference.CurrentPage == HomePageType.SulfurComposition)
@@ -96,15 +95,11 @@ public partial class MainWindow : Window
             _sulfurPage.UpdateSelectedMethod(SelectedSulfurMethod);
             MainFrame.Navigate(_sulfurPage);
         }
+
         else
         {
-            // CREATE HOME PAGE ONLY ONCE
             _homePage ??= new HomePage(SelectedMethod);
-
-            // UPDATE SELECTED METHOD
             _homePage.UpdateSelectedMethod(SelectedMethod);
-
-            // RETURN TO EXISTING PAGE
             MainFrame.Navigate(_homePage);
         }
     }
@@ -191,14 +186,12 @@ public partial class MainWindow : Window
                 workArea.Bottom - workArea.Top;
         }
 
-        // Минимальный размер окна
         mmi.ptMinTrackSize.X = (int)MinWidth;
         mmi.ptMinTrackSize.Y = (int)MinHeight;
 
         Marshal.StructureToPtr(mmi, lParam, true);
     }
 
-    // SELECTED METHOD
     public string SelectedMethod { get; private set; } = "2020";
     public string SelectedSulfurMethod { get; private set; } = "53367";
 
@@ -222,20 +215,17 @@ public partial class MainWindow : Window
         }
     }
 
-    // HEADER
     private void Header_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (e.ChangedButton != MouseButton.Left)
             return;
 
-        // Двойной клик — переключение режима окна
         if (e.ClickCount == 2)
         {
             ToggleWindowState();
             return;
         }
 
-        // Обычный клик — перемещение окна
         if (WindowState == WindowState.Maximized)
         {
             WindowState = WindowState.Normal;
@@ -249,7 +239,6 @@ public partial class MainWindow : Window
         DragMove();
     }
 
-    // WINDOW BUTTONS
     private void MinimizeButton_Click(object sender, RoutedEventArgs e)
     {
         WindowState = WindowState.Minimized;
@@ -311,7 +300,6 @@ public partial class MainWindow : Window
         UpdateMaximizeIcon();
     }
 
-    // MAXIMIZE ICON
     private void UpdateMaximizeIcon()
     {
         MaximizeIcon.Data = Geometry.Parse(
@@ -325,7 +313,6 @@ public partial class MainWindow : Window
         UpdateMaximizeIcon();
     }
 
-    // SIDEBAR — MOUSE OVER
     private bool _sidebarIgnoreHover;
 
     private void SetSidebarButtonsBackground(bool expanded)
@@ -379,7 +366,6 @@ public partial class MainWindow : Window
         if (_sidebarLocked)
             return;
 
-        // Курсор ушёл в левую полоску ресайза окна — не сворачиваем панель.
         if (IsCursorOnLeftResizeBorder())
             return;
 
@@ -494,7 +480,6 @@ public partial class MainWindow : Window
         SidebarToggleText.Visibility = visibility;
     }
 
-    // SIDEBAR ANIMATION
     private void AnimateSidebar(double targetWidth)
     {
         var animation = new GridLengthAnimation
@@ -585,7 +570,6 @@ public partial class MainWindow : Window
         }
     }
 
-    // NAVIGATION
     private void HomeButton_Click(object sender, RoutedEventArgs e)
     {
         SetActiveButton(HomeButton);

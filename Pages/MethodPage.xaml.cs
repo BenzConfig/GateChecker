@@ -65,7 +65,6 @@ namespace GateChecker.Pages
                 mainWindow.SetSelectedSulfurMethod(selectedSulfurMethod);
             }
 
-            // HOME PAGE
             bool isSulfur = SulfurCompositionButton.IsChecked == true;
             HomePageType selectedPage = isSulfur
                 ? HomePageType.SulfurComposition
@@ -84,7 +83,6 @@ namespace GateChecker.Pages
                 return;
             }
 
-            // Берём ключ ГОСТа из словаря, чтобы "ГОСТ / GOST" тоже переводилось
             string gostResourceKey = isSulfur
                 ? (selectedSulfurMethod == "34723" ? "Method_34723" : "Method_53367")
                 : (selectedMethod == "2008" ? "Method_2008" : "Method_2020");

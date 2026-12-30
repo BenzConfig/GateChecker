@@ -6,7 +6,6 @@
 
     <Grid>
 
-        <!--  СЛОЙ 1: ОСНОВНОЙ КОНТЕНТ  -->
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
 
             <Grid
@@ -22,7 +21,6 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!--  HEADER  -->
                 <StackPanel Grid.Row="0" Margin="0,0,0,24">
 
                     <TextBlock
@@ -41,7 +39,6 @@
 
                 </StackPanel>
 
-                <!--  ГЛАВНАЯ СТРАНИЦА (НА ВСЮ ШИРИНУ СЕТКИ)  -->
                 <Border
                     Grid.Row="1"
                     Margin="0,0,0,20"
@@ -94,7 +91,6 @@
 
                 </Border>
 
-                <!--  СТАНДАРТЫ В ДВЕ КОЛОНКИ  -->
                 <Grid Grid.Row="2">
 
                     <Grid.ColumnDefinitions>
@@ -103,7 +99,6 @@
                         <ColumnDefinition Width="*" MinWidth="380" />
                     </Grid.ColumnDefinitions>
 
-                    <!--  КОМПОНЕНТНЫЙ СОСТАВ  -->
                     <Border
                         Grid.Column="0"
                         Padding="22"
@@ -155,7 +150,6 @@
 
                     </Border>
 
-                    <!--  СЕРНЫЙ СОСТАВ  -->
                     <Border
                         Grid.Column="2"
                         Padding="22"
@@ -181,7 +175,6 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
 
-                                <!--  ГОСТ 53367-2009  -->
                                 <RadioButton
                                     x:Name="M53367"
                                     Grid.Column="0"
@@ -191,7 +184,6 @@
                                     GroupName="SulfurMethod"
                                     Style="{StaticResource InSideButton}" />
 
-                                <!--  ГОСТ 34723-2021  -->
                                 <RadioButton
                                     x:Name="M34723"
                                     Grid.Column="2"
@@ -209,7 +201,6 @@
 
                 </Grid>
 
-                <!--  КНОПКА  -->
                 <Button
                     Grid.Row="3"
                     Margin="0,24,0,0"
@@ -223,8 +214,6 @@
 
         </ScrollViewer>
 
-
-        <!--  СЛОЙ 2: OVERLAY ДЛЯ УВЕДОМЛЕНИЙ  -->
         <Grid Panel.ZIndex="100" IsHitTestVisible="False">
 
             <Border

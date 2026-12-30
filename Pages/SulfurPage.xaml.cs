@@ -40,7 +40,6 @@ public partial class SulfurPage : Page
             }
         }
 
-        // 1. Хоткей расчёта на Enter
         if (e.Key == Key.Enter)
         {
             if (Keyboard.FocusedElement == ClearButton)
@@ -51,7 +50,6 @@ public partial class SulfurPage : Page
             return;
         }
 
-        // 2. Навигация стрелками (работает, только если фокус в одном из TextBox таблицы)
         if (Keyboard.FocusedElement is not TextBox currentBox)
             return;
 
@@ -61,7 +59,7 @@ public partial class SulfurPage : Page
         if (!isAnalysisCol)
         {
             rowIndex = Array.IndexOf(_sampleInputs, currentBox);
-            if (rowIndex == -1) return; // Фокус в каком-то постороннем TextBox
+            if (rowIndex == -1) return;
         }
 
         TextBox? targetBox = null;
@@ -79,13 +77,11 @@ public partial class SulfurPage : Page
                 break;
 
             case Key.Right:
-                // Переходим в правый столбец, только если курсор в самом конце текста (или выделен весь текст)
                 if (isAnalysisCol && (currentBox.CaretIndex == currentBox.Text.Length || currentBox.SelectionLength == currentBox.Text.Length))
                     targetBox = _sampleInputs[rowIndex];
                 break;
 
             case Key.Left:
-                // Переходим в левый столбец, только если курсор в самом начале текста (или выделен весь текст)
                 if (!isAnalysisCol && (currentBox.CaretIndex == 0 || currentBox.SelectionLength == currentBox.Text.Length))
                     targetBox = _analysisInputs[rowIndex];
                 break;
@@ -95,7 +91,7 @@ public partial class SulfurPage : Page
         {
             e.Handled = true;
             targetBox.Focus();
-            targetBox.SelectAll(); // Удобно: при переходе сразу выделяет старое значение для быстрой перезаписи
+            targetBox.SelectAll();
         }
     }
 
@@ -111,29 +107,17 @@ public partial class SulfurPage : Page
     private readonly TextBlock?[] _minimumValues = new TextBlock?[ComponentCount];
     private readonly TextBlock?[] _maximumValues = new TextBlock?[ComponentCount];
     private readonly Border?[] _validityCells = new Border?[ComponentCount];
-
     private readonly TextBlock?[] _validityTexts = new TextBlock?[ComponentCount];
-
     private readonly decimal?[] _calculatedMin = new decimal?[ComponentCount];
-
     private readonly decimal?[] _calculatedMax = new decimal?[ComponentCount];
-
     private readonly Brush?[] _originalInputForegrounds = new Brush?[ComponentCount];
-
     private readonly Brush?[] _originalValidityBorders = new Brush?[ComponentCount];
-
     private readonly Thickness[] _originalValidityThicknesses = new Thickness[ComponentCount];
-
     private readonly Brush?[] _originalValidityBackgrounds = new Brush?[ComponentCount];
-
     private readonly DispatcherTimer?[] _sampleValidationTimers = new DispatcherTimer?[ComponentCount];
-
     private string _currentMethod = "53367";
-
     private static readonly Brush ErrorForeground = new SolidColorBrush(Color.FromRgb(220, 83, 83));
-
     private static readonly Brush ValidForeground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#4ED17E"));
-
     private readonly DispatcherTimer _warningTimer = new() {Interval = TimeSpan.FromSeconds(5)};
 
     public SulfurPage(string selectedMethod = "53367")
@@ -162,7 +146,6 @@ public partial class SulfurPage : Page
             int row = i + 1;
             int index = i;
 
-            // Колонка 1: Паспорт анализа
             _analysisInputs[i] = DataTableGrid.Children
                 .OfType<TextBox>()
                 .FirstOrDefault(tb => Grid.GetRow(tb) == row && Grid.GetColumn(tb) == 1);
@@ -173,7 +156,6 @@ public partial class SulfurPage : Page
                 _analysisInputs[i]!.TextChanged += (_, _) => OnAnalysisInputChanged(index);
             }
 
-            // Колонка 2: Минимум
             var minCell = FindCell(row, 2);
             if (minCell != null)
             {
@@ -181,7 +163,6 @@ public partial class SulfurPage : Page
                 minCell.Child = _minimumValues[i];
             }
 
-            // Колонка 3: Максимум
             var maxCell = FindCell(row, 3);
             if (maxCell != null)
             {
@@ -189,7 +170,6 @@ public partial class SulfurPage : Page
                 maxCell.Child = _maximumValues[i];
             }
 
-            // Колонка 4: Паспорт образца
             _sampleInputs[i] = DataTableGrid.Children
                 .OfType<TextBox>()
                 .FirstOrDefault(tb => Grid.GetRow(tb) == row && Grid.GetColumn(tb) == 4);
@@ -212,8 +192,6 @@ public partial class SulfurPage : Page
                 };
             }
 
-
-            // Колонка 5: Валидность
             _validityCells[i] = FindCell(row, 5);
             if (_validityCells[i] != null)
             {
@@ -298,7 +276,6 @@ public partial class SulfurPage : Page
     {
         foreach (var textBox in DataTableGrid.Children.OfType<TextBox>())
         {
-            // ClearErrorState(textBox);
             textBox.Text = string.Empty;
         }
     }
@@ -453,7 +430,6 @@ public partial class SulfurPage : Page
         text.Text = string.Empty;
     }
 
-
     private void ClearRowResults(int index)
     {
         _sampleValidationTimers[index]?.Stop();
@@ -479,29 +455,21 @@ public partial class SulfurPage : Page
         decimal uncertaintyPercent;
         if (method == "53367")
         {
-            // ГОСТ Р 53367-2009, Таблица А.1 (одинаково для всех 10 компонентов)
             if (c < 5m || c > 50m)
                 return false;
             uncertaintyPercent = c <= 20m ? 10m : 7m;
         }
         else if (method == "34723")
         {
-            // ГОСТ 34723-2021, Таблица Б.1 (общий диапазон от 1,0 до 50 мг/м³ включительно)
             if (c < 1.0m || c > 50m)
                 return false;
             uncertaintyPercent = componentIndex switch
             {
-                // 0: Сероводород (H2S)
                 0 => c <= 1.4m ? 5m : c <= 14m ? 4m : 2.5m,
-                // 1: Метантиол (CH3SH)
                 1 => c <= 2.0m ? 10m : c <= 20m ? 4m : 2.5m,
-                // 2: Этантиол (C2H5SH)
                 2 => c <= 1.3m ? 10m : c <= 2.6m ? 5m : c <= 26m ? 4m : 2.5m,
-                // 3, 4: 1-Пропантиол, 2-Пропантиол
                 3 or 4 => c <= 1.6m ? 10m : c <= 3.2m ? 5m : c <= 32m ? 4m : 2.5m,
-                // 5, 6, 7, 8: Бутантиолы (н-, втор-, трет-, изо-)
                 5 or 6 or 7 or 8 => c <= 1.9m ? 10m : c <= 3.8m ? 5m : c <= 38m ? 4m : 2.5m,
-                // 9: Карбонилсульфид (COS)
                 9 => c <= 1.25m ? 10m : c <= 2.5m ? 5m : c <= 25m ? 4m : 2.5m,
                 _ => 10m
             };

@@ -6,7 +6,6 @@
         <Setter Property="Height" Value="50" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Cursor" Value="Hand" />
 
         <Setter Property="Template">
 
@@ -21,12 +20,10 @@
                     <ControlTemplate.Triggers>
 
                         <Trigger Property="IsMouseOver" Value="True">
-
                             <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource MenuButtonBrush}" />
                         </Trigger>
 
                         <Trigger Property="IsPressed" Value="True">
-
                             <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource MenuButtonHoverBrush}" />
                         </Trigger>
 
@@ -47,7 +44,6 @@
                 <ControlTemplate TargetType="Button">
 
                     <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}">
-
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
 
@@ -56,6 +52,7 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource CloseButtonHoverBrush}" />
                         </Trigger>
+
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource CloseButtonPressedBrush}" />
                         </Trigger>

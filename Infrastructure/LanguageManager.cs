@@ -34,9 +34,11 @@ public static class LanguageManager
                 ApplyLanguageDictionary(savedLanguage);
             }
         }
+
         catch (IOException)
         {
         }
+
         catch (UnauthorizedAccessException)
         {
         }
@@ -92,12 +94,12 @@ public static class LanguageManager
 
             overlay.BeginAnimation(UIElement.OpacityProperty, fadeOut);
         }
+
         else
         {
             ApplyLanguageDictionary(language);
         }
     }
-
 
     private static void ApplyLanguageDictionary(string language)
     {
@@ -106,11 +108,6 @@ public static class LanguageManager
         ResourceDictionary? oldLanguageDictionary = dictionaries
             .FirstOrDefault(d => d.Source?.OriginalString.Contains("/Resources/Languages/") == true);
 
-        if (oldLanguageDictionary != null)
-        {
-            dictionaries.Remove(oldLanguageDictionary);
-        }
-
         dictionaries.Add(
             new ResourceDictionary
             {
@@ -118,6 +115,11 @@ public static class LanguageManager
                     $"/Resources/Languages/{language}.xaml",
                     UriKind.Relative)
             });
+
+        if (oldLanguageDictionary != null)
+        {
+            dictionaries.Remove(oldLanguageDictionary);
+        }
 
         CurrentLanguage = language;
         SaveLanguage(language);
@@ -134,11 +136,109 @@ public static class LanguageManager
             Directory.CreateDirectory(directory);
             File.WriteAllText(SettingsPath, language);
         }
+
         catch (IOException)
         {
         }
+
         catch (UnauthorizedAccessException)
         {
         }
+    }
+
+}
+
+public static class TextRollAnimation
+{
+    public static readonly DependencyProperty AnimatedTextProperty =
+        DependencyProperty.RegisterAttached(
+            "AnimatedText",
+            typeof(string),
+            typeof(TextRollAnimation),
+            new PropertyMetadata(null, OnAnimatedTextChanged));
+
+    public static string GetAnimatedText(DependencyObject obj) => (string)obj.GetValue(AnimatedTextProperty);
+    public static void SetAnimatedText(DependencyObject obj, string value) => obj.SetValue(AnimatedTextProperty, value);
+
+    private static readonly DependencyProperty SwapTimerProperty =
+        DependencyProperty.RegisterAttached("SwapTimer", typeof(DispatcherTimer), typeof(TextRollAnimation));
+
+    private static void OnAnimatedTextChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is not TextBlock textBlock) return;
+
+        if (e.NewValue is not string newText || string.IsNullOrEmpty(newText))
+            return;
+
+        if (!textBlock.IsLoaded || string.IsNullOrEmpty(textBlock.Text))
+        {
+            textBlock.Text = newText;
+            return;
+        }
+
+        if (textBlock.GetValue(SwapTimerProperty) is DispatcherTimer oldTimer)
+        {
+            oldTimer.Stop();
+        }
+
+        if (textBlock.RenderTransform is not TranslateTransform transform)
+        {
+            transform = new TranslateTransform();
+            textBlock.RenderTransform = transform;
+        }
+
+        double delayMs = 0;
+
+        if (Application.Current.MainWindow is Window win && win.IsVisible)
+        {
+            try
+            {
+                Point pos = textBlock.TranslatePoint(new Point(0, 0), win);
+                delayMs = Math.Clamp(pos.Y * 0.05, 0, 90);
+            }
+            catch { }
+        }
+
+        var delay = TimeSpan.FromMilliseconds(delayMs);
+        var opacityAnim = new DoubleAnimationUsingKeyFrames { BeginTime = delay };
+
+        opacityAnim.KeyFrames.Add(new LinearDoubleKeyFrame(1.0, KeyTime.FromTimeSpan(TimeSpan.Zero)));
+        opacityAnim.KeyFrames.Add(new EasingDoubleKeyFrame(0.0, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(100)))
+        {
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseIn }
+        });
+        opacityAnim.KeyFrames.Add(new EasingDoubleKeyFrame(1.0, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(260)))
+        {
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+        });
+
+        var slideAnim = new DoubleAnimationUsingKeyFrames { BeginTime = delay };
+        slideAnim.KeyFrames.Add(new LinearDoubleKeyFrame(0.0, KeyTime.FromTimeSpan(TimeSpan.Zero)));
+        slideAnim.KeyFrames.Add(new EasingDoubleKeyFrame(-6.0, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(100)))
+        {
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseIn }
+        });
+        slideAnim.KeyFrames.Add(new DiscreteDoubleKeyFrame(8.0, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(101))));
+        slideAnim.KeyFrames.Add(new EasingDoubleKeyFrame(0.0, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(260)))
+        {
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+        });
+
+        var timer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(delayMs + 100)
+        };
+
+        timer.Tick += (_, _) =>
+        {
+            timer.Stop();
+            textBlock.Text = newText;
+        };
+
+        textBlock.SetValue(SwapTimerProperty, timer);
+        timer.Start();
+
+        textBlock.BeginAnimation(UIElement.OpacityProperty, opacityAnim, HandoffBehavior.SnapshotAndReplace);
+        transform.BeginAnimation(TranslateTransform.YProperty, slideAnim, HandoffBehavior.SnapshotAndReplace);
     }
 }

@@ -11,7 +11,6 @@
             <ColumnDefinition x:Name="RightSidebarColumn" Width="210" />
         </Grid.ColumnDefinitions>
 
-        <!--  ИНДИКАТОР МАСШТАБА И УСИЛЕНИЯ ПИКОВ  -->
         <Border
             x:Name="ZoomBadge"
             Margin="20,20,0,0"
@@ -26,7 +25,6 @@
             Cursor="Hand"
             PreviewMouseLeftButtonDown="ZoomBadge_MouseLeftButtonDown"
             Visibility="Collapsed">
-
 
             <Border.Style>
                 <Style TargetType="Border">
@@ -62,7 +60,6 @@
 
         </Border>
 
-        <!--  GRAPH  -->
         <Border
             x:Name="GraphViewport"
             Grid.Column="0"
@@ -111,7 +108,6 @@
 
         </Border>
 
-        <!--  RIGHT SIDEBAR  -->
         <Border
             x:Name="RightSidebar"
             Grid.Column="1"
@@ -127,13 +123,11 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!--  MAIN BUTTONS  -->
                 <StackPanel
                     x:Name="RightSidebarMenu"
                     Grid.Row="0"
                     Margin="15,15,15,0">
 
-                    <!--  ANALYSIS PASSPORT  -->
                     <Button
                         x:Name="AnalysisPassportButton"
                         Height="35"
@@ -174,7 +168,6 @@
 
                     </Button>
 
-                    <!--  TOLERANCES  -->
                     <Button
                         x:Name="TolerancesButton"
                         Height="35"
@@ -214,7 +207,6 @@
 
                     </Button>
 
-                    <!--  VALID  -->
                     <Button
                         x:Name="ValidButton"
                         Height="35"
@@ -254,7 +246,6 @@
 
                     </Button>
 
-                    <!--  INVALID  -->
                     <Button
                         x:Name="InvalidButton"
                         Height="35"
@@ -296,10 +287,8 @@
 
                 </StackPanel>
 
-                <!--  BOTTOM BUTTONS  -->
                 <StackPanel Grid.Row="1" Margin="15,15,15,10">
 
-                    <!--  SELECTED METHOD  -->
                     <Button
                         x:Name="MethodButton"
                         Height="35"
@@ -340,7 +329,6 @@
 
                     </Button>
 
-                    <!--  COLLAPSE  -->
                     <Button
                         x:Name="RightSidebarToggleButton"
                         Height="35"
@@ -417,8 +405,6 @@
                     </Button>
 
                 </StackPanel>
-
-
 
             </Grid>
 
